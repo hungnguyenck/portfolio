@@ -277,3 +277,14 @@ h2 .n{display:block;font:500 13px var(--mono);letter-spacing:.14em;color:var(--a
  .hero .role,.hero .intro,.hero-txt>div:last-child,.hero-sp{grid-column:1/-1}
  .hero-sp{margin-top:22px}
 }
+
+/* Hero text size (CMS option "Cỡ chữ phần Hero"): --hz is 0.9 / 1 / 1.1 / 1.25 and defaults to 1 */
+.hero .role{font-size:calc(15px*var(--hz,1))}
+.hero .intro{font-size:calc(17px*var(--hz,1))}
+.hero .seg button{font-size:calc(13px*var(--hz,1))}
+.hero .btn{font-size:calc(16px*var(--hz,1))}
+.hero .stats dt{font-size:calc(clamp(32px,4vw,48px)*var(--hz,1))}
+.hero .stats dd{font-size:calc(15px*var(--hz,1))}
+.hero .sp-k{font-size:calc(12px*var(--hz,1))}
+.hero .sp-i{font-size:calc(13px*var(--hz,1))}
+@media (max-width:420px){.hero .stats dt{font-size:calc(30px*min(var(--hz,1),1.1));overflow-wrap:anywhere}.hero .stats dd{font-size:calc(15px*min(var(--hz,1),1.1))}}
