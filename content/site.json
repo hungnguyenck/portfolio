@@ -22,7 +22,7 @@
     "P&L Management",
     "Growth",
     "Live streaming",
-    "Have a nice day to everyone reading this hehe"
+    "Have a nice day!"
   ],
   "work": {
     "intro": "Growth came from aligning product, marketing and monetization around business goals and customer needs. Tap a card to see the details.",
@@ -45,8 +45,9 @@
   },
   "spotify": {
     "enabled": true,
+    "placement": "hero",
     "title": "On repeat",
-    "intro": "Albert Einstein: \"If I were not a physicist, I would probably be a musician. I often think in music. I live my daydreams in music.\"",
+    "intro": "\"If I were not a physicist, I would probably be a musician. I often think in music. I live my daydreams in music.\" - Albert Einstein",
     "playlists": [
       {
         "title": "CK-ism",
@@ -62,6 +63,15 @@
     "intro": "Notes on product, marketing and the gear I actually use.",
     "latestCount": 3,
     "disclosure": "Disclosure: some links on this page are affiliate links. If you buy through them I may earn a small commission at no extra cost to you. I only recommend things I use or would use."
+  },
+  "nav": {
+    "about": true,
+    "work": true,
+    "experience": true,
+    "experience_label": "Experience & Skills",
+    "playlist": false,
+    "writing": true,
+    "contact": true
   },
   "footerNote": "© 2026 Hung Nguyen (CK). Some metrics are approximate to protect confidential business information."
 }
