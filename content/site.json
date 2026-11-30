@@ -73,5 +73,13 @@
     "writing": true,
     "contact": true
   },
+  "resume": {
+    "enabled": true,
+    "file": "/assets/uploads/Hung_Nguyen_ CK_Resume.pdf",
+    "label": "Download my resume"
+  },
+  "analytics": {
+    "goatcounter": "hungnguyenck"
+  },
   "footerNote": "© 2026 Hung Nguyen (CK). Some metrics are approximate to protect confidential business information."
 }
