@@ -35,6 +35,12 @@ collections:
             default: full
             options: [{ label: "Full story", value: full }, { label: "Summary", value: summary }]
             hint: "Khách vào web sẽ thấy phần nào trước (vẫn bấm đổi được)."
+          - label: "Cỡ chữ phần Hero"
+            name: text_size
+            widget: select
+            default: md
+            options: [{ label: "Nhỏ (90%)", value: sm }, { label: "Mặc định (100%)", value: md }, { label: "Lớn (110%)", value: lg }, { label: "Rất lớn (125%)", value: xl }]
+            hint: "Áp cho chữ giới thiệu, dòng vai trò, nút, số liệu và Spotify. Tên 'Hung Nguyen CK' giữ nguyên cỡ."
           - { label: "Full story", name: full_story, widget: markdown, hint: "Nút 'Full story' ở trang chủ. Enter = đoạn mới." }
           - label: "Summary (các gạch đầu dòng)"
             name: summary
@@ -150,6 +156,20 @@ collections:
               - { label: "Playlist", name: playlist, widget: boolean, default: false }
               - { label: "Writing (blog)", name: writing, widget: boolean, default: true }
               - { label: "Contact", name: contact, widget: boolean, default: true }
+          - label: "Nút tải CV (resume)"
+            name: resume
+            widget: object
+            collapsed: false
+            fields:
+              - { label: "Bật nút tải CV", name: enabled, widget: boolean, default: true }
+              - { label: "File CV (PDF)", name: file, widget: file, required: false, hint: "Bấm chọn rồi tải file PDF lên. Chưa có file thì nút tự ẩn. Thay CV mới: tải file mới lên và chọn lại." }
+              - { label: "Chữ trên nút", name: label, widget: string, required: false, default: "Download resume" }
+          - label: "Thống kê truy cập (GoatCounter)"
+            name: analytics
+            widget: object
+            collapsed: false
+            fields:
+              - { label: "Mã GoatCounter", name: goatcounter, widget: string, required: false, hint: "Chỉ điền phần tên trước .goatcounter.com (ví dụ: hungnguyen). Để trống = không đo. Xem HUONG-DAN.md mục E." }
           - { label: "Dòng chân trang", name: footerNote, widget: text, required: false }
 
       - name: experience

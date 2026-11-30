@@ -44,6 +44,15 @@ const abs = (p) => (siteUrl ? siteUrl.replace(new RegExp(BASE + '$'), '') + BASE
 const exists = (p) => /^\/assets\//.test(p) ? fs.existsSync(path.join(ROOT, p)) : true;
 const img = (p, where) => { if (p && !exists(p)) warn(`Image not found: ${p}  (used in ${where})`); return u(p); };
 
+/* Resume download + visitor analytics (both optional, configured in the CMS: Cài đặt chung) */
+const resume = site.resume || {};
+const resumeFile = resume.enabled === false ? '' : (resume.file || '');
+if (resumeFile && !exists(resumeFile)) warn(`Resume file not found: ${resumeFile}`);
+const resumeLabel = resume.label || 'Download resume';
+const resumeLink = (cls, label, track) => resumeFile ? `<a class="${cls}" href="${esc(u(resumeFile))}" download="${esc(resumeFile.split('/').pop())}" data-track="${track}">${esc(label)}</a>` : '';
+const gc = String(site.analytics?.goatcounter || '').trim().replace(/^https?:\/\//, '').replace(/\.goatcounter\.com.*$/, '');
+const analytics = gc && !DEV ? `<script data-goatcounter="https://${esc(gc)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>` : '';
+
 /* ---------------- helpers ---------------- */
 const VIEW = { ember: 'marketing', blue: 'product', light: 'balanced' };
 const DEFAULT = Object.keys(VIEW).find((k) => VIEW[k] === (site.defaultView || 'marketing')) || 'ember';
@@ -92,8 +101,8 @@ const switcher = `<div class="sw" role="group" aria-label="View"><button type="b
 const footer = () => `<footer class="band contact" id="contact"><div class="wrap">
   <p class="kicker">Contact</p>
   <h2>Let’s build<br>something <span>great.</span></h2>
-  <a class="big" href="mailto:${esc(site.email)}">${esc(site.email)}</a>
-  <p class="cl">${site.phone ? `<a href="tel:${esc(site.phone)}">${esc(site.phoneDisplay || site.phone)}</a>` : ''}${site.linkedin ? `<a href="${esc(site.linkedin)}" rel="noopener">${esc(site.linkedin.replace(/^https?:\/\/(www\.)?/, ''))}</a>` : ''}</p>
+  <a class="big" href="mailto:${esc(site.email)}" data-track="email">${esc(site.email)}</a>
+  <p class="cl">${site.phone ? `<a href="tel:${esc(site.phone)}" data-track="phone">${esc(site.phoneDisplay || site.phone)}</a>` : ''}${site.linkedin ? `<a href="${esc(site.linkedin)}" rel="noopener" data-track="linkedin">${esc(site.linkedin.replace(/^https?:\/\/(www\.)?/, ''))}</a>` : ''}${resumeLink('', 'Resume (PDF)', 'resume-footer')}</p>
   <p class="note">${esc(site.footerNote || '')}</p>
 </div></footer>`;
 
@@ -121,6 +130,7 @@ ${hasPosts ? `<link rel="alternate" type="application/rss+xml" title="${esc(site
 <link rel="stylesheet" href="${u('/assets/css/style.css')}?v=${assetHash}">
 <script>try{var t=localStorage.getItem('ck-theme2');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 ${ld}
+${analytics}
 </head>
 <body>
 ${header(home)}
@@ -147,7 +157,7 @@ const orderAttrs = (p) => Object.keys(VIEW).map((v) => `data-o-${v}="${ord(p, v)
 function card(p) {
   const hidden = featuredSlugs.has(p.slug) ? '' : ' hidden';
   const name = p.card_name || p.company || p.title;
-  return `<article class="bc" data-slug="${esc(p.slug)}" ${orderAttrs(p)}${hidden}>
+  return `<article class="bc" data-slug="${esc(p.slug)}" data-title="${esc(p.title)}" ${orderAttrs(p)}${hidden}>
   <div class="top"><p class="k">${esc(kicker(p))}</p><h3>${esc(p.title)}</h3></div>
   <div class="media"><img src="${img(p.thumb, p.slug)}" alt="${esc(p.thumb_alt || p.title)}" width="800" height="800" loading="lazy"></div>
   <div class="foot"><span class="ic" aria-hidden="true">${esc(p.icon || initials(name))}</span><div><b>${esc(name)}</b><span>${esc(p.card_note || '')}</span></div><button class="view" type="button" aria-label="View project: ${esc(p.title)}">VIEW</button></div>
@@ -208,9 +218,10 @@ ${[...withThumb.filter((p) => featuredSlugs.has(p.slug)), ...withThumb.filter((p
 
   const summary = list(hero.summary).map((s) => `<li>${md(s, mdOpts).replace(/^<p>([\s\S]*?)<\/p>(?![\s\S]*<p>)/, '$1')}</li>`).join('');
   const introDef = hero.default_intro === 'summary' ? 'tldr' : 'full';
+  const hz = { sm: 0.9, md: 1, lg: 1.1, xl: 1.25 }[hero.text_size] ?? 1;
   const sp1 = spotifyAt === 'hero' ? spotifyList[0] : null;
   const heroSp = sp1 ? `<div class="hero-sp" id="music">${site.spotify.title ? `<p class="sp-k">${esc(site.spotify.title)}</p>` : ''}<iframe src="${esc(sp1.embed)}" height="${Math.min(num(sp1.height, 352), 352)}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="${esc(sp1.title || 'Spotify player')}"></iframe>${site.spotify.intro ? `<p class="sp-i">${esc(site.spotify.intro)}</p>` : ''}</div>` : '';
-  const body = `<div class="band hero" id="top"><div class="wrap">
+  const body = `<div class="band hero" id="top"${hz !== 1 ? ` style="--hz:${hz}"` : ''}><div class="wrap">
   <div class="hero-split">
     <div class="hero-txt">
       <h1 class="nm"><span class="nl"><span class="ln"><span>Hung</span></span><span class="ln o"><span>Nguyen</span></span></span><span class="ck"><span class="vh">(</span><span class="ckt">CK</span><span class="vh">)</span></span></h1>
@@ -220,7 +231,7 @@ ${[...withThumb.filter((p) => featuredSlugs.has(p.slug)), ...withThumb.filter((p
         <div class="pn${introDef === 'tldr' ? ' on' : ''}" id="p-tldr" aria-hidden="${introDef !== 'tldr'}"><div><ul>${summary}</ul></div></div>
         <div class="pn${introDef === 'full' ? ' on' : ''}" id="p-full" aria-hidden="${introDef !== 'full'}"><div><div class="full">${md(hero.full_story, mdOpts)}</div></div></div>
       </div>
-      <div class="fd" style="animation-delay:1s"><a class="btn" href="#work">See my work</a><a class="btn o" href="#contact">Contact me</a></div>
+      <div class="fd" style="animation-delay:1s"><a class="btn" href="#work">See my work</a><a class="btn o" href="#contact">Contact me</a>${resumeLink('btn o', resumeLabel + ' ↓', 'resume-hero')}</div>
     </div>
     <div class="hero-side"><div class="hero-fig"><figure class="hero-img"><img src="${img(hero.image, 'hero')}" width="640" height="800" alt="${esc(hero.image_alt || '')}" fetchpriority="high"></figure></div>${heroSp}</div>
   </div>
@@ -238,7 +249,7 @@ ${sections.join('\n')}`;
 function projectPages() {
   for (const p of projects) {
     const others = byView(projects.filter((x) => x.slug !== p.slug), DEFAULT).slice(0, 4);
-    const body = `<div class="wrap page">
+    const body = `<div class="wrap page" data-project="${esc(p.slug)}" data-title="${esc(p.title)}">
   <a class="back" href="${u('/#work')}">← ALL WORK</a>
   ${kicker(p) ? `<p class="k">${esc(kicker(p))}</p>` : ''}
   <h1>${esc(p.title)}</h1>

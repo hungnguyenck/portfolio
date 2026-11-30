@@ -21,6 +21,24 @@
   btns.forEach(function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-t')); }); });
   function fromHash() { var m = { orange: 'ember', marketing: 'ember', blue: 'blue', product: 'blue', light: 'light', balanced: 'light' }[location.hash.slice(1)]; if (m) setView(m); }
 
+  /* ---------- Tracking (GoatCounter events). Safe no-op when analytics is not configured. ---------- */
+  function track(path, title) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title || path, event: true }); } catch (err) {}
+  }
+  /* A project counts as "read" once per browser session, whether opened as a card popup on the home page or as its own page. */
+  function trackProject(slug, title) {
+    if (!slug) return;
+    var k = 'ck-read-' + slug;
+    try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
+    track('project-' + slug, 'Project: ' + (title || slug));
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-track]'); if (!a) return;
+    var n = a.getAttribute('data-track'); track('click-' + n, n);
+  }, true);
+  var pj = $('[data-project]');
+  if (pj) { var fire = function () { trackProject(pj.getAttribute('data-project'), pj.getAttribute('data-title')); }; if (document.readyState === 'complete') fire(); else addEventListener('load', fire); }
+
   /* ---------- Hero: rotated "CK" fitted to the Hung / Nguyen stack ---------- */
   function fit() {
     var n = $('.nl'), c = $('.ck'), t = $('.ckt'); if (!n || !c || !t) return;
@@ -72,7 +90,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeFeat);
     cards.forEach(function (c) {
       var d = $('dialog', c); if (!d) return;
-      c.addEventListener('click', function (e) { if (e.target.closest('dialog')) return; d.showModal(); root.style.overflow = 'hidden'; });
+      c.addEventListener('click', function (e) { if (e.target.closest('dialog')) return; d.showModal(); root.style.overflow = 'hidden'; trackProject(c.getAttribute('data-slug'), c.getAttribute('data-title')); });
       d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
       $('.x', d).addEventListener('click', function () { d.close(); });
       d.addEventListener('close', function () { root.style.overflow = ''; });

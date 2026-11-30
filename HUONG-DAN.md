@@ -117,6 +117,8 @@ Các ô **Challenge**, **What I did** và **Nội dung thêm** của Project (v�
 
 ---
 
+**Chỉnh cỡ chữ phần Hero:** CMS → *Hero* → ô **Cỡ chữ phần Hero**, chọn Nhỏ (90%), Mặc định (100%), Lớn (110%) hoặc Rất lớn (125%). Áp cho đoạn giới thiệu, dòng vai trò, nút, số liệu và Spotify. Chữ "Hung Nguyen CK" giữ nguyên cỡ.
+
 ## PHẦN C. Chạy thử trên máy (không bắt buộc)
 Cần Node.js 18 trở lên (nodejs.org). Trong thư mục dự án: `npm run dev` rồi mở `http://localhost:8080`. Sửa file trong `content/` là trang tự build lại. `npm run build` tạo thư mục `dist/`. Build in cảnh báo nếu thiếu ảnh hoặc sản phẩm.
 
@@ -134,6 +136,36 @@ Cần Node.js 18 trở lên (nodejs.org). Trong thư mục dự án: `npm run de
 | Đa ngôn ngữ, tìm kiếm ⌘K, newsletter | Thêm sau; cấu trúc hiện tại cho phép (mỗi trang là một hàm độc lập) |
 
 **Nguyên tắc giữ cho dễ mở rộng:** nội dung chỉ ở `content/`, giao diện chỉ ở `assets/`, logic ghép trang chỉ ở `tools/`. Không dán nội dung thẳng vào HTML.
+
+## PHẦN E. Nút tải CV và thống kê truy cập
+
+**E1. Thêm nút tải CV (1 phút, trong CMS)**
+1. Vào CMS → *Cài đặt chung* → mục **Nút tải CV (resume)**.
+2. Ở **File CV (PDF)** bấm chọn, tải file PDF lên.
+3. Bấm Publish. Chờ 1–2 phút, nút "Download resume ↓" sẽ hiện ở Hero (cạnh "Contact me") và link "Resume (PDF)" ở chân trang.
+4. Thay CV mới: tải file mới lên, chọn lại ở ô File CV. Chưa có file thì nút tự ẩn. Muốn tắt hẳn thì bỏ tick "Bật nút tải CV".
+
+**E2. Đếm lượt truy cập và lượt tải CV (GoatCounter, miễn phí, 5 phút)**
+
+GoatCounter đếm số người vào trang, quốc gia, thiết bị, trang nguồn (LinkedIn, Google...), và không dùng cookie nên không cần banner đồng ý cookie.
+
+1. Vào goatcounter.com → Sign up. Ở ô *Code* chọn một tên, ví dụ `hungnguyen` (trang thống kê của mày sẽ là `hungnguyen.goatcounter.com`). Điền email và mật khẩu, chọn gói miễn phí cho dự án cá nhân.
+2. Vào CMS → *Cài đặt chung* → **Thống kê truy cập (GoatCounter)** → ô **Mã GoatCounter** điền đúng phần `hungnguyen`. Publish.
+3. Chờ 1–2 phút deploy xong, mở website vài lần rồi vào `hungnguyen.goatcounter.com` đăng nhập để xem.
+
+**Xem số liệu gì ở đâu**
+- **Lượt truy cập:** trang chủ của GoatCounter (Pageviews = lượt xem, Visitors = số người).
+- **Lượt tải CV:** cuộn xuống bảng *Pages*, tìm dòng `click-resume-hero` (bấm nút ở Hero) và `click-resume-footer` (bấm link ở chân trang). Cộng 2 dòng lại ra tổng số lần bấm tải CV.
+- **Bonus:** `click-email`, `click-phone`, `click-linkedin` là số lần bấm vào email, số điện thoại, LinkedIn ở phần Contact.
+- Truy cập từ máy mày (localhost) mặc định không bị đếm. Nếu muốn loại cả lượt của chính mình, vào GoatCounter → Settings → thêm IP của mày vào *Ignore IPs*.
+
+**E3. Đếm lượt đọc từng project**
+
+Mỗi lần có người mở một project, GoatCounter ghi 1 lượt cho project đó, dù họ mở bằng cửa sổ popup ở trang chủ hay vào thẳng trang riêng `/work/ten-project/`. Mỗi người chỉ tính 1 lần cho mỗi project trong cùng một phiên truy cập (mở popup rồi bấm "Open full page" không bị đếm đôi).
+
+Xem ở GoatCounter, kéo xuống bảng **Pages**, chuyển sang tab **Events** (nút ở góc bảng), tìm các dòng bắt đầu bằng `project-`, ví dụ `project-onlive-relaunch`. Cột số là lượt đọc của project đó. Tên project mới thêm trong CMS tự có dòng riêng, không cần cài thêm gì.
+
+**Giới hạn:** lượt tải CV chính là lượt *bấm nút*. Người chặn script đếm (adblock) sẽ không được tính, nên số thật thường cao hơn một chút. Muốn biết từng JD gửi cho HR được bao nhiêu lượt, dùng link dạng `https://hungnguyenck.github.io/portfolio/?ref=ten-cong-ty`. GoatCounter ghi nhận được mục này ở bảng nguồn truy cập (Referrers) khi mở đúng link đó.
 
 ## Giới hạn cần biết
 - GitHub Pages là hosting tĩnh: không có đăng nhập người dùng, bình luận hay cơ sở dữ liệu. Form liên hệ, newsletter hoặc bình luận cần dịch vụ ngoài (Formspree, Substack, Giscus...).
