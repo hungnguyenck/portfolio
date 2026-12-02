@@ -61,7 +61,7 @@ const ord = (p, v) => num(p['order_' + VIEW[v]], 999);
 const byView = (arr, v) => arr.slice().sort((a, b) => ord(a, v) - ord(b, v) || a.title.localeCompare(b.title));
 const N = Math.max(1, num(site.featuredCount, 5));
 const featuredSlugs = new Set(byView(projects.filter((p) => p.thumb), DEFAULT).slice(0, N).map((p) => p.slug));
-const kicker = (p) => [p.role, p.company, p.period].filter(Boolean).join(' · ');
+const kicker = (p) => p.period || '';
 const initials = (s) => (String(s).match(/\b\w/g) || []).slice(0, 2).join('').toUpperCase();
 const slugify = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const fmtDate = (d) => { const t = new Date(d); return isNaN(t) ? '' : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); };
@@ -100,7 +100,7 @@ function header(home) {
 const switcher = `<div class="sw" role="group" aria-label="View"><button type="button" data-t="ember" aria-pressed="false" aria-label="Orange view: marketing, creative, user"><i style="background:#FF5E00"></i><span>Marketing</span></button><button type="button" data-t="blue" aria-pressed="false" aria-label="Blue view: product, data, technical"><i style="background:#ADE1FB"></i><span>Product</span></button><button type="button" data-t="light" aria-pressed="false" aria-label="Green view: general"><i style="background:#A0E7A0"></i><span>General</span></button></div>`;
 const footer = () => `<footer class="band contact" id="contact"><div class="wrap">
   <p class="kicker">Contact</p>
-  <h2>Let’s build<br>something <span>great.</span></h2>
+  <h2>Connect <span>with me</span></h2>
   <a class="big" href="mailto:${esc(site.email)}" data-track="email">${esc(site.email)}</a>
   <p class="cl">${site.phone ? `<a href="tel:${esc(site.phone)}" data-track="phone">${esc(site.phoneDisplay || site.phone)}</a>` : ''}${site.linkedin ? `<a href="${esc(site.linkedin)}" rel="noopener" data-track="linkedin">${esc(site.linkedin.replace(/^https?:\/\/(www\.)?/, ''))}</a>` : ''}${resumeLink('', 'Resume (PDF)', 'resume-footer')}</p>
   <p class="note">${esc(site.footerNote || '')}</p>
@@ -158,10 +158,10 @@ function card(p) {
   const hidden = featuredSlugs.has(p.slug) ? '' : ' hidden';
   const name = p.card_name || p.company || p.title;
   return `<article class="bc" data-slug="${esc(p.slug)}" data-title="${esc(p.title)}" ${orderAttrs(p)}${hidden}>
-  <div class="top"><p class="k">${esc(kicker(p))}</p><h3>${esc(p.title)}</h3></div>
+  <div class="top">${kicker(p) ? `<p class="k">${esc(kicker(p))}</p>` : ''}<h3>${esc(p.title)}</h3></div>
   <div class="media"><img src="${img(p.thumb, p.slug)}" alt="${esc(p.thumb_alt || p.title)}" width="800" height="800" loading="lazy"></div>
   <div class="foot"><span class="ic" aria-hidden="true">${esc(p.icon || initials(name))}</span><div><b>${esc(name)}</b><span>${esc(p.card_note || '')}</span></div><button class="view" type="button" aria-label="View project: ${esc(p.title)}">VIEW</button></div>
-  <dialog class="dlg" aria-label="${esc(p.title)}"><button class="x" type="button" aria-label="Close">×</button><p class="k">${esc(kicker(p))}</p><h3>${esc(p.title)}</h3><a class="dlg-link" href="${u('/work/' + p.slug + '/')}">OPEN FULL PAGE →</a>${detail(p)}</dialog>
+  <dialog class="dlg" aria-label="${esc(p.title)}"><button class="x" type="button" aria-label="Close">×</button>${kicker(p) ? `<p class="k">${esc(kicker(p))}</p>` : ''}<h3>${esc(p.title)}</h3><a class="dlg-link" href="${u('/work/' + p.slug + '/')}">OPEN FULL PAGE →</a>${detail(p)}</dialog>
 </article>`;
 }
 function moreItem(p) {
@@ -184,34 +184,33 @@ const allTags = [...new Set(posts.flatMap(tagsOf))].sort((a, b) => a.localeCompa
 
 /* ---------------- HOME ---------------- */
 function home() {
-  let n = 1; const num2 = () => String(++n).padStart(2, '0');
   const stats = (cls, arr) => `<dl class="stats sv sv-${cls}">${list(arr).slice(0, 4).map((s) => `<div><dt>${esc(s.value)}</dt><dd>${esc(s.label)}</dd></div>`).join('')}</dl>`;
   const sorted = byView(projects, DEFAULT);
   const withThumb = sorted.filter((p) => p.thumb);
   const work = site.work || {};
   const sections = [];
   sections.push(`<section id="work"><div class="wrap">
-  <div class="sh"><h2 class="rv"><span class="n">${num2()}</span>My work</h2><p class="sub rv">${esc(work.intro || '')}</p></div>
-  ${list(work.how).length ? `<p class="lbl rv">How I work</p><div class="pill how rv">${list(work.how).map((h) => `<div><b>${esc(h.title)}</b>${esc(h.text)}</div>`).join('')}</div>` : ''}
+  <div class="sh"><h2 class="rv">My work</h2><p class="sub rv">${esc(work.intro || '')}</p></div>
+  ${list(work.how).length ? `<div class="pill how rv">${list(work.how).map((h) => `<div><b>${esc(h.title)}</b>${esc(h.text)}</div>`).join('')}</div>` : ''}
   <div class="bento" data-n="${N}">
 ${[...withThumb.filter((p) => featuredSlugs.has(p.slug)), ...withThumb.filter((p) => !featuredSlugs.has(p.slug))].map(card).join('\n')}
-<article class="bl"><div class="top"><p class="k">${esc(work.moreKicker || 'Beyond the case studies')}</p><h3>${esc(work.moreTitle || 'More things I shipped')}</h3></div><ul class="more">${[...sorted.filter((p) => !featuredSlugs.has(p.slug)), ...sorted.filter((p) => featuredSlugs.has(p.slug))].map(moreItem).join('')}</ul></article>
+<article class="bl"><div class="top"><h3>${esc(work.moreTitle || 'More things I shipped')}</h3></div><ul class="more">${[...sorted.filter((p) => !featuredSlugs.has(p.slug)), ...sorted.filter((p) => featuredSlugs.has(p.slug))].map(moreItem).join('')}</ul></article>
   </div>
 </div></section>`);
   sections.push(`<section id="experience"><div class="wrap sh">
-  <h2 class="rv"><span class="n">${num2()}</span>Experience</h2>
+  <h2 class="rv">Experience</h2>
   <ol class="tl rv">${experience.map((e) => `<li><div class="d">${esc(e.period)}</div><div><h3>${esc(e.title)}</h3><p class="co">${esc(e.company)}</p><ul>${list(e.bullets).map((b) => `<li>${inline(b)}</li>`).join('')}</ul></div></li>`).join('')}</ol>
 </div></section>`);
   sections.push(`<section id="skills"><div class="wrap sh">
-  <h2 class="rv"><span class="n">${num2()}</span>Skills</h2>
+  <h2 class="rv">Skills</h2>
   <div class="sk rv">${skills.map((g) => `<div class="${g.wide ? 'wide' : ''}" style="--om:${num(g.order_marketing, 9)};--op:${num(g.order_product, 9)};--ob:${num(g.order_balanced, 9)}"><h3>${esc(g.title)}</h3><ul class="chips">${list(g.items).map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>
 </div></section>`);
   if (spotifyList.length && spotifyAt === 'section') sections.push(`<section id="music"><div class="wrap">
-  <div class="sh"><h2 class="rv"><span class="n">${num2()}</span>${esc(site.spotify.title || 'Playlist')}</h2><p class="sub rv">${esc(site.spotify.intro || '')}</p></div>
+  <div class="sh"><h2 class="rv">${esc(site.spotify.title || 'Playlist')}</h2><p class="sub rv">${esc(site.spotify.intro || '')}</p></div>
   <div class="sp rv">${spotifyList.map((p) => `<div>${p.title ? `<h3>${esc(p.title)}</h3>` : ''}<iframe src="${esc(p.embed)}" height="${num(p.height, 352)}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="${esc(p.title || 'Spotify player')}"></iframe></div>`).join('')}</div>
 </div></section>`);
   if (hasPosts) sections.push(`<section id="writing"><div class="wrap">
-  <div class="sh"><h2 class="rv"><span class="n">${num2()}</span>${esc(site.blog.title || 'Writing')}</h2><p class="sub rv">${esc(site.blog.intro || '')}</p></div>
+  <div class="sh"><h2 class="rv">${esc(site.blog.title || 'Writing')}</h2><p class="sub rv">${esc(site.blog.intro || '')}</p></div>
   <div class="posts rv">${posts.slice(0, num(site.blog.latestCount, 3)).map(postCard).join('')}</div>
   <p style="margin-top:28px"><a class="btn" href="${u('/blog/')}">All posts</a></p>
 </div></section>`);
@@ -220,7 +219,7 @@ ${[...withThumb.filter((p) => featuredSlugs.has(p.slug)), ...withThumb.filter((p
   const introDef = hero.default_intro === 'summary' ? 'tldr' : 'full';
   const hz = { sm: 0.9, md: 1, lg: 1.1, xl: 1.25 }[hero.text_size] ?? 1;
   const sp1 = spotifyAt === 'hero' ? spotifyList[0] : null;
-  const heroSp = sp1 ? `<div class="hero-sp" id="music">${site.spotify.title ? `<p class="sp-k">${esc(site.spotify.title)}</p>` : ''}<iframe src="${esc(sp1.embed)}" height="${Math.min(num(sp1.height, 352), 352)}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="${esc(sp1.title || 'Spotify player')}"></iframe>${site.spotify.intro ? `<p class="sp-i">${esc(site.spotify.intro)}</p>` : ''}</div>` : '';
+  const heroSp = sp1 ? `<div class="hero-sp" id="music"><iframe src="${esc(sp1.embed)}" height="${Math.min(num(sp1.height, 352), 352)}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="${esc(sp1.title || 'Spotify player')}"></iframe>${site.spotify.intro ? `<p class="sp-i">${esc(site.spotify.intro)}</p>` : ''}</div>` : '';
   const body = `<div class="band hero" id="top"${hz !== 1 ? ` style="--hz:${hz}"` : ''}><div class="wrap">
   <div class="hero-split">
     <div class="hero-txt">

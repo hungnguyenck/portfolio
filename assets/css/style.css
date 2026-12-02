@@ -58,11 +58,11 @@ h2 .n{display:block;font:500 13px var(--mono);letter-spacing:.14em;color:var(--a
 .sh>h2{align-self:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px)}
 .sh p{margin:0 0 16px}
 .sub{font:500 clamp(20px,2.4vw,27px)/1.35 var(--disp);letter-spacing:-.02em;color:var(--accent)}
-.pill{display:grid;gap:14px;margin-top:28px}.pill div{background:var(--card);border-radius:16px;padding:16px 20px}.pill b{display:block;color:var(--accent)}
+.pill{display:grid;gap:14px;margin-top:28px}.pill.how{margin-top:40px}.pill div{background:var(--card);border-radius:16px;padding:16px 20px}.pill b{display:block;color:var(--accent)}
 .inner{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px 30px;align-items:start;padding:6px 24px 26px}
 .tl ul,.desc ul{list-style:none}
 .tl ul li,.desc li{position:relative;padding-left:22px;margin-bottom:6px}
-.tl ul li::before,.desc li::before{content:"→";position:absolute;left:0;color:var(--accent)}
+.tl ul li::before,.desc li::before{content:"•";position:absolute;left:0;color:var(--accent)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:14px 0 0}
 .chips li{padding:5px 14px;margin:0;border:1px solid var(--line);border-radius:99px;font-size:14px}.chips li::before{content:none}
 .tl{list-style:none;margin:0}
@@ -91,7 +91,7 @@ h2 .n{display:block;font:500 13px var(--mono);letter-spacing:.14em;color:var(--a
 .seg button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink)}
 .seg button:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
 .pn{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}.pn.on{grid-template-rows:1fr}.pn>div{overflow:hidden}
-.intro ul{list-style:none}.intro li{position:relative;padding-left:22px;margin-bottom:8px}.intro li::before{content:"→";position:absolute;left:0;color:var(--band-accent)}
+.intro ul{list-style:none}.intro li{position:relative;padding-left:22px;margin-bottom:8px}.intro li::before{content:"•";position:absolute;left:0;color:var(--band-accent)}
 
 .full p{margin:0 0 14px}
 .inner>*{min-width:0}
