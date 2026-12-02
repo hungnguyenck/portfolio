@@ -97,7 +97,7 @@ function header(home) {
   if (on('contact')) nav.push(['Contact', '#contact']);
   return `<header class="wrap"><div class="bar"><a class="brand" href="${u('/')}" aria-label="${esc(site.name)}, home">CK<span>.</span></a><nav aria-label="Main">${nav.map(([t, h]) => `<a href="${esc(h)}">${esc(t)}</a>`).join('')}</nav></div></header>`;
 }
-const switcher = `<div class="sw" role="group" aria-label="View"><button type="button" data-t="ember" aria-pressed="false" aria-label="Orange view: marketing, creative, user"><i style="background:#FF5E00"></i><span>Marketing</span></button><button type="button" data-t="blue" aria-pressed="false" aria-label="Blue view: product, data, technical"><i style="background:#ADE1FB"></i><span>Product</span></button><button type="button" data-t="light" aria-pressed="false" aria-label="Light view: balanced"><i style="background:#F2F3FB"></i><span>Balanced</span></button></div>`;
+const switcher = `<div class="sw" role="group" aria-label="View"><button type="button" data-t="ember" aria-pressed="false" aria-label="Orange view: marketing, creative, user"><i style="background:#FF5E00"></i><span>Marketing</span></button><button type="button" data-t="blue" aria-pressed="false" aria-label="Blue view: product, data, technical"><i style="background:#ADE1FB"></i><span>Product</span></button><button type="button" data-t="light" aria-pressed="false" aria-label="Green view: general"><i style="background:#A0E7A0"></i><span>General</span></button></div>`;
 const footer = () => `<footer class="band contact" id="contact"><div class="wrap">
   <p class="kicker">Contact</p>
   <h2>Let’s build<br>something <span>great.</span></h2>

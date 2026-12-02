@@ -71,7 +71,7 @@ CMS cần quyền ghi vào repo của bạn. Cách đơn giản nhất không c�
 ### B4. Mỗi mục nằm ở đâu trong CMS
 | Muốn sửa | Vào | Ghi chú |
 |---|---|---|
-| Full story, Summary, 4 số ở Hero | **Trang chủ → Hero** | 3 bộ số: Marketing (cam), Product (xanh), Balanced (sáng), mỗi bộ đúng 4 số |
+| Full story, Summary, 4 số ở Hero | **Trang chủ → Hero** | 3 bộ số: Marketing (cam), Product (xanh), General (sáng), mỗi bộ đúng 4 số |
 | Email, LinkedIn, Spotify, bật/tắt blog, số thẻ lớn | **Trang chủ → Cài đặt chung** | |
 | Kinh nghiệm, kỹ năng | **Trang chủ → Experience / Skills** | |
 | Project | **Projects** | tiêu đề, vai trò, thời gian, công ty, thumbnail 1:1, slides 16:9, 1–4 metrics, mô tả |
@@ -79,7 +79,7 @@ CMS cần quyền ghi vào repo của bạn. Cách đơn giản nhất không c�
 | Sản phẩm affiliate | **Sản phẩm affiliate** | tạo 1 lần, dùng lại nhiều bài |
 
 ### B5. Quy tắc thứ tự Project và "More things I shipped"
-- Mỗi project có 3 ô **Thứ tự** (Marketing / Product / Balanced). **Số nhỏ = lên trước**, mỗi view sắp xếp riêng.
+- Mỗi project có 3 ô **Thứ tự** (Marketing / Product / General). **Số nhỏ = lên trước**, mỗi view sắp xếp riêng.
 - **N project đầu** (có thumbnail) là thẻ lớn. N mặc định 5, chỉnh ở *Cài đặt chung → Số thẻ project lớn*.
 - Mọi project còn lại, hoặc project **không có thumbnail**, hiện ở **More things I shipped**. Bấm vào mở **trang riêng** của project (`/work/ten-project/`).
 - Muốn đẩy 1 project xuống More: tăng số thứ tự của nó lên lớn hơn các project khác (hoặc giảm số của project khác).

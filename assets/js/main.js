@@ -5,7 +5,7 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
 
-  /* ---------- Views (themes): ember = Marketing, blue = Product, light = Balanced ---------- */
+  /* ---------- Views (themes): ember = Marketing, blue = Product, light = General ---------- */
   var VIEWS = ['ember', 'blue', 'light'];
   var btns = $$('.sw button');
   var layoutHooks = [];
@@ -19,7 +19,7 @@
   var start = root.getAttribute('data-theme') || 'ember';
   try { start = localStorage.getItem('ck-theme2') || start; } catch (e) {}
   btns.forEach(function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-t')); }); });
-  function fromHash() { var m = { orange: 'ember', marketing: 'ember', blue: 'blue', product: 'blue', light: 'light', balanced: 'light' }[location.hash.slice(1)]; if (m) setView(m); }
+  function fromHash() { var m = { orange: 'ember', marketing: 'ember', blue: 'blue', product: 'blue', light: 'light', balanced: 'light', general: 'light' }[location.hash.slice(1)]; if (m) setView(m); }
 
   /* ---------- Tracking (GoatCounter events). Safe no-op when analytics is not configured. ---------- */
   function track(path, title) {
