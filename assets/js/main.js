@@ -149,6 +149,27 @@
     });
   })();
 
+  /* ---------- Skill chips: a chip whose text wraps is shrunk to its widest line, so no empty space is left on the right ---------- */
+  (function () {
+    var chips = $$('.sk .chips li'), t;
+    if (!chips.length) return;
+    function fit() {
+      chips.forEach(function (li) { li.style.width = ''; li.classList.remove('wrap2'); });
+      chips.forEach(function (li) {
+        var cs = getComputedStyle(li), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.4;
+        if (li.getBoundingClientRect().height <= lh * 1.6) return;
+        var r = document.createRange(); r.selectNodeContents(li);
+        var rs = [].slice.call(r.getClientRects()); if (!rs.length) return;
+        var l = Math.min.apply(null, rs.map(function (x) { return x.left; })), rr = Math.max.apply(null, rs.map(function (x) { return x.right; }));
+        var w = rr - l + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+        li.style.width = Math.ceil(w) + 2 + 'px'; li.classList.add('wrap2');
+      });
+    }
+    function later() { clearTimeout(t); t = setTimeout(fit, 120); }
+    fit(); addEventListener('resize', later); addEventListener('load', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+
   /* ---------- Fade-in on scroll ---------- */
   if ('IntersectionObserver' in window) {
     root.classList.add('js');
