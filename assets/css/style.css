@@ -295,3 +295,4 @@ h2 .n{display:block;font:500 13px var(--mono);letter-spacing:.14em;color:var(--a
 :root[data-theme="light"] .hero .seg button[aria-pressed="false"]{color:#35523A}
 :root[data-theme="light"] .bc{box-shadow:0 1px 2px rgba(11,43,11,.05),0 10px 28px -6px rgba(11,43,11,.14)}
 :root[data-theme="light"] .pill.how>div{box-shadow:0 1px 2px rgba(11,43,11,.05),0 8px 22px -8px rgba(11,43,11,.12)}
+:root[data-theme="light"] .mq{margin-top:36px}
