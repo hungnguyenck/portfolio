@@ -18,13 +18,30 @@ export function inline(s, resolve = (x) => x) {
   return s.replace(/\u0000(\d+)\u0000/g, (_, i) => stash[+i]);
 }
 
+
+// ---- Tables (GitHub-style): | a | b | / | --- | --- | / | 1 | 2 | ----
+const rowCells = (l) => l.trim().replace(/^\|/, '').replace(/(?<!\\)\|$/, '').split(/(?<!\\)\|/);
+const isDelim = (l) => /\|/.test(l) && /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/.test(l);
+const isTableAt = (lines, i) => i + 1 < lines.length && /\|/.test(lines[i]) && isDelim(lines[i + 1]);
+// a cell may hold line breaks as <br> or as a literal "\n" written by the CMS editor
+const cell = (t, resolve) => inline(t.trim(), resolve).replace(/\n/g, '<br>').replace(/\s*(?:\\n)+\s*/g, '<br>');
+function table(lines, i, resolve) {
+  const head = rowCells(lines[i]), al = rowCells(lines[i + 1]).map((c) => { c = c.trim(); return c.startsWith(':') && c.endsWith(':') ? 'center' : c.endsWith(':') ? 'right' : ''; });
+  const st = (k) => (al[k] ? ` style="text-align:${al[k]}"` : '');
+  const rows = []; i += 2;
+  while (i < lines.length && !isBlank(lines[i]) && /\|/.test(lines[i])) rows.push(rowCells(lines[i++]));
+  const th = head.map((c, k) => `<th${st(k)}>${cell(c, resolve)}</th>`).join('');
+  const tb = rows.map((r) => `<tr>${head.map((_, k) => `<td${st(k)}>${cell(r[k] || '', resolve)}</td>`).join('')}</tr>`).join('');
+  return { html: `<div class="tbl"><table><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></div>`, next: i };
+}
+const isBlank = (l) => !l.trim();
+
 // opts.resolve: rewrite URLs (base path); opts.block: (line) => html|null for custom block shortcodes
 export function md(src = '', opts = {}) {
   const resolve = opts.resolve || ((x) => x);
   const lines = String(src).replace(/\r\n?/g, '\n').split('\n');
   const out = [];
   let i = 0;
-  const isBlank = (l) => !l.trim();
   const blk = (t) => (opts.block && opts.block(t)) || embedBlock(t);
   while (i < lines.length) {
     const l = lines[i];
@@ -32,12 +49,13 @@ export function md(src = '', opts = {}) {
     const custom = blk(l.trim());
     if (custom) { out.push(custom); i++; continue; }
     let m;
+    if (isTableAt(lines, i)) { const t = table(lines, i, resolve); out.push(t.html); i = t.next; continue; }
     if (/^```/.test(l)) {
       const buf = []; i++;
       while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]);
       i++; out.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`); continue;
     }
-    if ((m = l.match(/^(#{1,4})\s+(.*)$/))) { const n = Math.min(m[1].length + 1, 4); out.push(`<h${n}>${inline(m[2], resolve)}</h${n}>`); i++; continue; }
+    if ((m = l.match(/^(#{1,6})\s+(.*)$/))) { const n = Math.min(m[1].length + 1, 4); out.push(`<h${n}>${inline(m[2], resolve)}</h${n}>`); i++; continue; }
     if (/^(-{3,}|\*{3,})\s*$/.test(l)) { out.push('<hr>'); i++; continue; }
     if (/^>\s?/.test(l)) {
       const buf = [];
@@ -50,12 +68,12 @@ export function md(src = '', opts = {}) {
       out.push(`<${ordered ? 'ol' : 'ul'}>${buf.join('')}</${ordered ? 'ol' : 'ul'}>`); continue;
     }
     const buf = [];
-    while (i < lines.length && !isBlank(lines[i]) && !/^(#{1,4}\s|```|>\s?|\s*([-*+]|\d+\.)\s+)/.test(lines[i]) && !blk(lines[i].trim())) buf.push(lines[i++]);
+    while (i < lines.length && !isBlank(lines[i]) && !/^(#{1,6}\s|```|>\s?|\s*([-*+]|\d+\.)\s+)/.test(lines[i]) && !blk(lines[i].trim()) && !isTableAt(lines, i)) buf.push(lines[i++]);
     out.push(`<p>${inline(buf.join('\n'), resolve).replace(/(?:\\| {2,})?\n/g, '<br>')}</p>`);
   }
   return out.join('\n');
 }
-export const stripMd = (s = '') => String(s).replace(/\[\[product:[^\]]+\]\]/g, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[#>*_`]/g, '').replace(/\s+/g, ' ').trim();
+export const stripMd = (s = '') => String(s).replace(/\[\[product:[^\]]+\]\]/g, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/^\s*\|?(\s*:?-{3,}:?\s*\|?)+\s*$/gm, '').replace(/\|/g, ' ').replace(/[#>*_`]/g, '').replace(/\s+/g, ' ').trim();
 
 /* ---- YouTube embeds ----
    A line that is ONLY a YouTube link (bare, <link>, or [link](link)) or [[youtube:LINK-or-ID]] becomes a responsive 16:9 player. */
