@@ -2,6 +2,8 @@
   "role": "Product Manager / Product Marketing / Marketing Lead / Business Development",
   "image": "/assets/uploads/hero.jpg",
   "image_alt": "Portrait of Hung Nguyen at an esports event",
+  "image_anime": "/assets/uploads/hero-anime.jpg",
+  "anime_sound": true,
   "default_intro": "summary",
   "text_size": "sm",
   "full_story": "My name is Hung, but you can call me CK. I’m naturally curious, creative, and always looking for a different way to see everthing, also a data-driven individual, a numbers-and-fact-based evidence advocate. \n\nOver the past 6+ years, my career has taken me across marketing, business development, product and project management in gaming, esports and digital products. I started with hands-on marketing and user growth across both domestic and international markets with Garena’s Free Fire team, one of the leading companies in the global gaming and esports industry. \nI later expanded into strategic business development, and moving into product and project management at VTV Live / ON Live, where I worked in a young, startup-like environment with the ambition of bringing esports further into Vietnam’s mainstream media ecosystem.\n\nI love diving deep into researching how users live, empathy is the cornerstone of creating intuitive and forward-thinking products.\n\n**Open to:** Product, Product Marketing, Marketing and Business Development roles across industries",
@@ -31,19 +33,19 @@
   "stats_product": [
     {
       "value": "380K+",
-      "label": "monthly active users, ON Live relaunch"
+      "label": "MAU peak, ON Live streaming platform relaunch"
     },
     {
       "value": "20K+",
-      "label": "daily active users within 6 months"
+      "label": "DAU within 6 months (8000+ daily logged in users)"
     },
     {
-      "value": "100K+ VND",
-      "label": "ARPPU, average revenue per paying user"
+      "value": ">1.16%",
+      "label": "of paying user rate (compared with logged-in users)"
     },
     {
-      "value": "~18K VND",
-      "label": "CAC, under 0.7 USD"
+      "value": "3-step",
+      "label": "purchase journey, optimized from 8 steps."
     }
   ],
   "stats_balanced": [
@@ -63,6 +65,5 @@
       "value": ">1B",
       "label": "views, either in a single campaign level or first-ever esports hashtag challenge on TikTok Vietnam"
     }
-  ],
-  "image_anime": "/assets/uploads/hero-anime.jpg"
+  ]
 }
