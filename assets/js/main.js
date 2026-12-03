@@ -257,3 +257,12 @@
   }
   document.addEventListener('click',go);
 })();
+
+/* Header A: highlight the menu item of the section being read */
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.hd nav a')).filter(function(a){return a.hash&&a.pathname.replace(/\/$/,'')===location.pathname.replace(/\/$/,'')&&document.getElementById(a.hash.slice(1))});
+  if(!links.length)return; var tick=false;
+  function spy(){tick=false;var y=innerHeight*.4,cur=null;links.forEach(function(a){if(document.getElementById(a.hash.slice(1)).getBoundingClientRect().top<=y)cur=a});
+    links.forEach(function(a){if(a===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(spy)}},{passive:true});spy();
+})();
