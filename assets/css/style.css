@@ -296,3 +296,25 @@ h2 .n{display:block;font:500 13px var(--mono);letter-spacing:.14em;color:var(--a
 :root[data-theme="light"] .bc{box-shadow:0 1px 2px rgba(11,43,11,.05),0 10px 28px -6px rgba(11,43,11,.14)}
 :root[data-theme="light"] .pill.how>div{box-shadow:0 1px 2px rgba(11,43,11,.05),0 8px 22px -8px rgba(11,43,11,.12)}
 :root[data-theme="light"] .mq{margin-top:36px}
+
+/* ===== Hover: floating cards + glowing outline (only on devices that really hover) ===== */
+:root{--hl:#FF7A2E;--hs:rgba(0,0,0,.5)}
+:root[data-theme="blue"]{--hl:#8FD3FF;--hs:rgba(0,0,0,.5)}
+:root[data-theme="light"]{--hl:#3DC63D;--hs:rgba(11,43,11,.26)}
+.more a{padding:12px;margin:0 -12px;border-radius:16px}
+@media (hover:hover){
+ .js .bc,.js .post-card{transition:opacity .7s ease,transform .7s ease,translate .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease}
+ :root .bc:hover,:root .bc:has(:focus-visible),:root .post-card:hover,:root .post-card:focus-visible{translate:0 -8px;box-shadow:0 0 0 2px var(--hl),0 0 30px 2px color-mix(in srgb,var(--hl) 50%,transparent),0 24px 40px -16px var(--hs)}
+ .bc:hover .view{transform:scale(1.06)}
+ .view{transition:transform .2s ease,box-shadow .2s ease}
+ .view:hover,.view:focus-visible{transform:scale(1.1);box-shadow:0 0 0 3px color-mix(in srgb,var(--ki) 30%,transparent)}
+ .btn,.pr-go{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,border-color .2s ease}
+ .btn:hover,.pr-go:hover{box-shadow:0 0 0 3px color-mix(in srgb,var(--hl) 55%,transparent),0 10px 26px -6px color-mix(in srgb,var(--hl) 70%,transparent)}
+ .btn.o:hover{border-color:var(--hl);background:color-mix(in srgb,var(--hl) 16%,transparent)}
+ .sw button,.seg button,.x{transition:background-color .2s ease,box-shadow .2s ease,transform .2s ease}
+ .sw button[aria-pressed="false"]:hover,.seg button[aria-pressed="false"]:hover{background:color-mix(in srgb,var(--hl) 22%,transparent);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--hl) 70%,transparent)}
+ .x:hover{transform:scale(1.1) rotate(90deg);box-shadow:0 0 0 3px color-mix(in srgb,var(--hl) 55%,transparent)}
+ .more a{transition:translate .2s ease,box-shadow .2s ease,background-color .2s ease}
+ .more a:hover{translate:0 -2px;background:color-mix(in srgb,var(--hl) 12%,transparent);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--hl) 80%,transparent),0 8px 20px -8px color-mix(in srgb,var(--hl) 60%,transparent)}
+}
+@media (prefers-reduced-motion:reduce){.bc:hover,.post-card:hover,.more a:hover{translate:none!important}.view:hover,.bc:hover .view,.x:hover,.btn:hover,.pr-go:hover{transform:none!important}}
