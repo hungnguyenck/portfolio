@@ -117,7 +117,7 @@ Các ô **Challenge**, **What I did** và **Nội dung thêm** của Project (v�
 
 ---
 
-**Nút "Anime-style me" trên ảnh Hero:** CMS → *Hero* → ô **Ảnh anime hóa (nút Siri)**, upload ảnh cùng tỉ lệ/khung với ảnh chính (vuông hoặc 4:5 đều được). Bấm nút trên ảnh sẽ gõ chữ "anime-style me" rồi đổi sang ảnh anime, nút đổi thành "Live-action me" để quay lại. Để trống ô này thì nút tự ẩn. Lượt bấm xem ở GoatCounter, dòng `click-anime-avatar`.
+**Nút "Anime-style me" trên ảnh Hero:** CMS → *Hero* → ô **Ảnh anime hóa (nút Siri)**, upload ảnh cùng tỉ lệ/khung với ảnh chính (vuông hoặc 4:5 đều được). Bấm nút trên ảnh sẽ gõ chữ "anime-style me" rồi đổi sang ảnh anime, nút đổi thành "Live-action me" để quay lại. Để trống ô này thì nút tự ẩn. Lượt bấm xem ở GoatCounter, dòng `click-anime-avatar`. Muốn tắt tiếng Siri và tiếng gõ phím khi bấm nút: bỏ chọn ô **Âm thanh khi bấm nút Siri** ngay bên dưới.
 
 **Chỉnh cỡ chữ phần Hero:** CMS → *Hero* → ô **Cỡ chữ phần Hero**, chọn Nhỏ (90%), Mặc định (100%), Lớn (110%) hoặc Rất lớn (125%). Áp cho đoạn giới thiệu, dòng vai trò, nút, số liệu và Spotify. Chữ "Hung Nguyen CK" giữ nguyên cỡ.
 

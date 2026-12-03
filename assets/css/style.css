@@ -12,7 +12,8 @@ a{color:inherit}ul{margin:0;padding:0}:focus-visible{outline:3px solid var(--acc
 h1,h2,h3{margin:0;font-family:var(--disp)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0}
+.hd{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0}
 .brand{font:800 24px var(--disp);letter-spacing:-.04em;text-decoration:none}.brand span{color:var(--accent)}
 nav a{margin-left:22px;text-decoration:none;font-size:15px;color:var(--mute)}nav a:hover{color:var(--accent)}
 .sw{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--card);box-shadow:0 0 0 1.5px var(--line),0 8px 24px rgba(0,0,0,.25)}
@@ -55,7 +56,7 @@ section{padding:110px 0 0}
 h2{font:800 clamp(40px,6vw,76px)/1.02 var(--disp);letter-spacing:-.04em}
 h2 .n{display:block;font:500 13px var(--mono);letter-spacing:.14em;color:var(--accent);margin-bottom:14px}
 .sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
-.sh>h2{align-self:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px)}
+.sh>h2{align-self:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 92px)}
 .sh p{margin:0 0 16px}
 .sub{font:500 clamp(20px,2.4vw,27px)/1.35 var(--disp);letter-spacing:-.02em;color:var(--accent)}
 .pill{display:grid;gap:14px;margin-top:28px}.pill.how{margin-top:40px}.pill div{background:var(--card);border-radius:16px;padding:16px 20px}.pill b{display:block;color:var(--accent)}
@@ -111,7 +112,7 @@ h2 .n{display:block;font:500 13px var(--mono);letter-spacing:.14em;color:var(--a
  .hero-side{position:static;width:min(100%,340px)}.hero-fig{width:min(100%,260px)}
  .stats{grid-template-columns:1fr 1fr}.nm{font-size:clamp(56px,17vw,100px)}.tl>li{grid-template-columns:1fr;gap:8px}
  .pill.how{grid-template-columns:1fr}
- section{padding-top:80px}nav a{margin:0 16px 0 0}nav{order:3;width:100%;overflow-x:auto;white-space:nowrap}}
+ section{padding-top:80px}nav a{margin:0 14px 0 0}nav{order:0;flex:1;min-width:0;width:auto;overflow-x:auto;white-space:nowrap;text-align:right;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav a:last-child{margin-right:0}.bar{flex-wrap:nowrap;gap:14px;padding:12px 0}nav a{font-size:14px}}
 @media (max-width:520px){.sw button span{display:none}.sw button{padding:8px}}
 @media print{:root,:root[data-theme]{--bg:#fff;--bg2:#fff;--card:#fff;--ink:#000;--mute:#222;--accent:#000;--line:#bbb;--band:#fff;--band-ink:#000;--band-accent:#000;--band-mute:#222;--chip:#000;--btn:#000;--btn-ink:#fff;--cband:#fff;--cink:#000;--cline:#000;--cacc:#000;padding:0}
  .sw,.mq,nav,.btn,.seg,.dots{display:none}.pn{grid-template-rows:1fr!important}.ln>span{transform:none;animation:none}.fd,.ck{animation:none;opacity:1}.ck{color:#000}
@@ -372,6 +373,7 @@ h2 .n{display:block;font:500 13px var(--mono);letter-spacing:.14em;color:var(--a
 @media (max-width:820px){.siri-btn{height:36px;right:8px;bottom:8px;font-size:12px}.siri-orb{width:24px;height:24px}.siri-bar{left:8px;right:8px;bottom:8px;height:38px;font-size:13px;padding-left:12px}.siri-send{width:28px;height:28px}.siri-send svg{width:13px;height:13px}}
 @media (prefers-reduced-motion:reduce){.siri-orb i,.hero-fig.is-busy{animation:none!important}}
 
+.msp{display:none}
 /* Mobile polish: Experience indent, "More things I shipped" side space, Spotify gap, larger avatar */
 @media (max-width:820px){
  /* the <ol> kept the browser's 40px default left padding, which pushed Experience far from the left edge */
@@ -386,10 +388,18 @@ h2 .n{display:block;font:500 13px var(--mono);letter-spacing:.14em;color:var(--a
  .more a{padding:12px 0;margin:0;gap:12px}
  .more b{font-size:15px;line-height:1.3}
  .more a>div span{font-size:13px;line-height:1.4}
- /* Spotify: 352px is the player's own full-height layout, so no empty white strip below it */
- .hero-sp iframe{height:352px}
- /* Bigger avatar: full-width photo under the name so the Siri button no longer covers a quarter of it */
- .hero-fig{grid-column:1/-1;grid-row:2;max-width:none;width:100%;justify-self:stretch;aspect-ratio:5/4;margin:0 0 20px}
- .hero .nm{grid-column:1/-1}
- .hero-img img{object-position:50% 22%}
+ /* Spotify: on mobile the hero player is hidden and the bottom "music" section is shown instead (see build.mjs) */
+ .hero-sp{display:none}
+ .msp{display:block}
+ /* Avatar: medium portrait next to the name + role (not full width); name scales so both always fit */
+ .hero-split{--av:clamp(118px,36vw,170px);grid-template-columns:minmax(0,1fr) var(--av);column-gap:14px;align-items:start}
+ .hero .nm{grid-column:1;grid-row:1;font-size:clamp(30px,calc((100vw - 48px - var(--av) - 14px)/4.95),96px);margin:0 0 12px}
+ .hero .role{grid-column:1;grid-row:2;font-size:calc(12.5px*var(--hz,1));line-height:1.45;margin:0 0 18px}
+ .hero-fig{grid-column:2;grid-row:1/3;width:100%;max-width:none;justify-self:stretch;align-self:start;aspect-ratio:4/5;margin:4px 0 18px}
+ .hero-img img{object-position:50% 20%}
+ .hero-fig.is-anime .siri-lbl{max-width:100px}
+ .siri-btn{font-size:11px}
 }
+@media print{.msp{display:none}}
+
+html{scroll-padding-top:76px}

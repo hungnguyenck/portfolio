@@ -175,17 +175,59 @@
     var fig = $('.hero-fig[data-anime]'); if (!fig) return;
     var btn = fig.querySelector('.siri-btn'), lbl = fig.querySelector('.siri-lbl'), txt = fig.querySelector('.siri-txt'), live = fig.querySelector('[role="status"]');
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, busy = false;
+    /* ---- sound (Web Audio, synthesized: no files). Only plays after the visitor presses the button ---- */
+    var snd = fig.getAttribute('data-sound') !== 'off', AC = null, out = null, noise = null;
+    function ctx() {
+      if (!snd) return null;
+      if (!AC) {
+        var C = window.AudioContext || window.webkitAudioContext; if (!C) { snd = false; return null; }
+        AC = new C(); out = AC.createGain(); out.gain.value = .85;
+        var d = AC.createDelay(.3); d.delayTime.value = .11; var fb = AC.createGain(), dl = AC.createGain(); fb.gain.value = .28; dl.gain.value = .35;
+        out.connect(AC.destination); out.connect(d); d.connect(fb); fb.connect(d); d.connect(dl); dl.connect(AC.destination);
+        noise = AC.createBuffer(1, Math.floor(AC.sampleRate * .25), AC.sampleRate);
+        var ch = noise.getChannelData(0); for (var i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+      }
+      if (AC.state === 'suspended') { var p = AC.resume(); if (p && p.catch) p.catch(function () {}); }
+      return AC;
+    }
+    function tone(f0, f1, at, a, d, peak, type) {
+      var o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + at;
+      o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + a + d);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t + a + d + .05);
+    }
+    function burst(freq, q, at, d, peak, sweepTo) {
+      var s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(), t = AC.currentTime + at;
+      s.buffer = noise; f.type = 'bandpass'; f.Q.value = q; f.frequency.setValueAtTime(freq, t);
+      if (sweepTo) f.frequency.exponentialRampToValueAtTime(sweepTo, t + d);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + Math.min(.02, d / 3)); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      s.connect(f); f.connect(g); g.connect(out); s.start(t); s.stop(t + d + .03);
+    }
+    var S = {
+      /* Siri "listening" chime: two quick rising notes with a soft sparkle */
+      on: function () { if (!ctx()) return; tone(523, 784, 0, .02, .16, .30); tone(784, 1175, .11, .02, .24, .30); tone(1568, 2349, .12, .01, .30, .07, 'triangle'); },
+      /* soft keyboard tick: noisy click + small low thump, slightly different every time */
+      key: function (space) {
+        if (!ctx()) return; var v = .85 + Math.random() * .3;
+        burst((space ? 1500 : 2600) * v, 1.1, 0, .035, space ? .30 : .24);
+        tone((space ? 120 : 170) * v, 70, 0, .004, .05, space ? .20 : .13);
+      },
+      /* "message sent" ding */
+      send: function () { if (!ctx()) return; tone(880, 1320, 0, .008, .20, .20); tone(1760, 2637, .03, .006, .16, .05, 'triangle'); },
+      /* airy swish while the photo crossfades */
+      swap: function () { if (!ctx()) return; burst(500, .8, 0, .55, .22, 3800); tone(300, 900, 0, .1, .4, .05); }
+    };
     var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
     async function go() {
       if (busy) return; busy = true;
       var toAnime = !fig.classList.contains('is-anime'), q = toAnime ? 'anime-style me' : 'live-action me';
-      fig.classList.add('is-busy');
+      fig.classList.add('is-busy'); S.on();
       if (!reduce) {
         fig.classList.add('is-typing'); txt.textContent = ''; await wait(380);
-        for (var i = 1; i <= q.length; i++) { txt.textContent = q.slice(0, i); await wait(60 + Math.random() * 50); }
-        await wait(320); fig.classList.add('is-sent'); await wait(200); fig.classList.remove('is-typing'); await wait(120);
+        for (var i = 1; i <= q.length; i++) { txt.textContent = q.slice(0, i); S.key(q.charAt(i - 1) === ' '); await wait(60 + Math.random() * 50); }
+        await wait(320); fig.classList.add('is-sent'); S.send(); await wait(200); fig.classList.remove('is-typing'); await wait(120);
       }
-      fig.classList.toggle('is-anime', toAnime); fig.classList.remove('is-sent');
+      S.swap(); fig.classList.toggle('is-anime', toAnime); fig.classList.remove('is-sent');
       var next = toAnime ? 'Live-action me' : 'Anime-style me';
       lbl.textContent = next; btn.setAttribute('aria-label', next);
       fig.querySelector('.ph-anime').setAttribute('aria-hidden', toAnime ? 'false' : 'true');
@@ -204,4 +246,14 @@
   }
 
   setView(start); fromHash(); addEventListener('hashchange', fromHash);
+})();
+
+/* Playlist nav link: on phones the hero player is hidden, so jump to the bottom section instead */
+(function(){
+  function go(e){
+    var a=e.target.closest&&e.target.closest('a[href$="#music"]'); if(!a) return;
+    var d=document.getElementById('music'), m=document.getElementById('music-m');
+    if(m && (!d || d.offsetParent===null)){ e.preventDefault(); m.scrollIntoView({behavior:'smooth'}); }
+  }
+  document.addEventListener('click',go);
 })();

@@ -91,11 +91,11 @@ function header(home) {
   const nav = [];
   if (on('about')) nav.push(['About', s('about')]);
   if (on('work')) nav.push(['Work', s('work')]);
-  if (on('experience')) nav.push([n.experience_label || 'Experience & Skills', s('experience')]);  // one button for both sections
+  if (on('experience')) nav.push([n.experience_label || 'Experience', s('experience')]);  // one button for both sections
   if (on('playlist', false) && spotifyList.length) nav.push([n.playlist_label || 'Playlist', s('music')]);
   if (on('writing') && hasPosts) nav.push([site.blog?.navLabel || 'Writing', u('/blog/')]);
   if (on('contact')) nav.push(['Contact', '#contact']);
-  return `<header class="wrap"><div class="bar"><a class="brand" href="${u('/')}" aria-label="${esc(site.name)}, home">CK<span>.</span></a><nav aria-label="Main">${nav.map(([t, h]) => `<a href="${esc(h)}">${esc(t)}</a>`).join('')}</nav></div></header>`;
+  return `<header class="hd"><div class="wrap"><div class="bar"><a class="brand" href="${u('/')}" aria-label="${esc(site.name)}, home">CK<span>.</span></a><nav aria-label="Main">${nav.map(([t, h]) => `<a href="${esc(h)}">${esc(t)}</a>`).join('')}</nav></div></div></header>`;
 }
 const switcher = `<div class="sw" role="group" aria-label="View"><button type="button" data-t="ember" aria-pressed="false" aria-label="Orange view: marketing, creative, user"><i style="background:#FF5E00"></i><span>Marketing</span></button><button type="button" data-t="blue" aria-pressed="false" aria-label="Blue view: product, data, technical"><i style="background:#ADE1FB"></i><span>Product</span></button><button type="button" data-t="light" aria-pressed="false" aria-label="Green view: general"><i style="background:#A0E7A0"></i><span>General</span></button></div>`;
 const footer = () => `<footer class="band contact" id="contact"><div class="wrap">
@@ -205,9 +205,11 @@ ${[...withThumb.filter((p) => featuredSlugs.has(p.slug)), ...withThumb.filter((p
   <h2 class="rv">Skills</h2>
   <div class="sk rv">${skills.map((g) => `<div class="${g.wide ? 'wide' : ''}" style="--om:${num(g.order_marketing, 9)};--op:${num(g.order_product, 9)};--ob:${num(g.order_balanced, 9)}"><h3>${esc(g.title)}</h3><ul class="chips">${list(g.items).map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>
 </div></section>`);
-  if (spotifyList.length && spotifyAt === 'section') sections.push(`<section id="music"><div class="wrap">
+  // placement "hero": the player sits under the portrait on desktop; phones get this bottom section instead (CSS swaps them)
+  const spOnPhone = spotifyAt === 'hero';
+  if (spotifyList.length) sections.push(`<section id="${spOnPhone ? 'music-m' : 'music'}"${spOnPhone ? ' class="msp"' : ''}><div class="wrap">
   <div class="sh"><h2 class="rv">${esc(site.spotify.title || 'Playlist')}</h2><p class="sub rv">${esc(site.spotify.intro || '')}</p></div>
-  <div class="sp rv">${spotifyList.map((p) => `<div>${p.title ? `<h3>${esc(p.title)}</h3>` : ''}<iframe src="${esc(p.embed)}" height="${num(p.height, 352)}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="${esc(p.title || 'Spotify player')}"></iframe></div>`).join('')}</div>
+  <div class="sp rv">${(spOnPhone ? spotifyList.slice(0, 1) : spotifyList).map((p) => `<div>${p.title ? `<h3>${esc(p.title)}</h3>` : ''}<iframe src="${esc(p.embed)}" height="${num(p.height, 352)}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="${esc(p.title || 'Spotify player')}"></iframe></div>`).join('')}</div>
 </div></section>`);
   if (hasPosts) sections.push(`<section id="writing"><div class="wrap">
   <div class="sh"><h2 class="rv">${esc(site.blog.title || 'Writing')}</h2><p class="sub rv">${esc(site.blog.intro || '')}</p></div>
@@ -220,7 +222,7 @@ ${[...withThumb.filter((p) => featuredSlugs.has(p.slug)), ...withThumb.filter((p
   const hz = { sm: 0.9, md: 1, lg: 1.1, xl: 1.25 }[hero.text_size] ?? 1;
   const sp1 = spotifyAt === 'hero' ? spotifyList[0] : null;
   const heroFig = hero.image_anime
-    ? `<div class="hero-fig" data-anime><figure class="hero-img"><img class="ph-real" src="${img(hero.image, 'hero')}" width="640" height="800" alt="${esc(hero.image_alt || '')}" fetchpriority="high"><img class="ph-anime" src="${img(hero.image_anime, 'hero anime')}" width="640" height="800" alt="${esc((hero.image_alt || '') + ' (anime style)')}" aria-hidden="true" decoding="async"></figure><span class="siri-glow" aria-hidden="true"></span><div class="siri-bar" aria-hidden="true"><span class="siri-txt"></span><span class="siri-send"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div><button class="siri-btn" type="button" data-track="anime-avatar" aria-label="Anime-style me"><span class="siri-orb" aria-hidden="true"><i></i><i></i></span><span class="siri-lbl">Anime-style me</span></button><span class="sr-only" role="status" aria-live="polite"></span></div>`
+    ? `<div class="hero-fig" data-anime${hero.anime_sound === false ? ' data-sound="off"' : ''}><figure class="hero-img"><img class="ph-real" src="${img(hero.image, 'hero')}" width="640" height="800" alt="${esc(hero.image_alt || '')}" fetchpriority="high"><img class="ph-anime" src="${img(hero.image_anime, 'hero anime')}" width="640" height="800" alt="${esc((hero.image_alt || '') + ' (anime style)')}" aria-hidden="true" decoding="async"></figure><span class="siri-glow" aria-hidden="true"></span><div class="siri-bar" aria-hidden="true"><span class="siri-txt"></span><span class="siri-send"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div><button class="siri-btn" type="button" data-track="anime-avatar" aria-label="Anime-style me"><span class="siri-orb" aria-hidden="true"><i></i><i></i></span><span class="siri-lbl">Anime-style me</span></button><span class="sr-only" role="status" aria-live="polite"></span></div>`
     : `<div class="hero-fig"><figure class="hero-img"><img src="${img(hero.image, 'hero')}" width="640" height="800" alt="${esc(hero.image_alt || '')}" fetchpriority="high"></figure></div>`;
   const heroSp = sp1 ? `<div class="hero-sp" id="music"><iframe src="${esc(sp1.embed)}" height="${Math.min(num(sp1.height, 352), 352)}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="${esc(sp1.title || 'Spotify player')}"></iframe>${site.spotify.intro ? `<p class="sp-i">${esc(site.spotify.intro)}</p>` : ''}</div>` : '';
   const body = `<div class="band hero" id="top"${hz !== 1 ? ` style="--hz:${hz}"` : ''}><div class="wrap">
