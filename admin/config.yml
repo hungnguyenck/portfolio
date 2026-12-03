@@ -29,6 +29,7 @@ collections:
           - { label: "Dòng vai trò (dưới tên)", name: role, widget: string }
           - { label: "Ảnh chân dung", name: image, widget: image, hint: "Tỉ lệ 4:5 (ví dụ 640×800), dưới 200KB." }
           - { label: "Mô tả ảnh (alt)", name: image_alt, widget: string, required: false }
+          - { label: "Ảnh anime hóa (nút Siri)", name: image_anime, widget: image, required: false, hint: "Cùng tỉ lệ 4:5 với ảnh chân dung (ví dụ 640×800). Có ảnh = trên ảnh chân dung hiện nút Siri \"Anime-style me\" để khách bấm đổi qua lại. Để trống = không hiện nút." }
           - label: "Phần giới thiệu mặc định khi mở trang"
             name: default_intro
             widget: select

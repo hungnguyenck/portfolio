@@ -334,3 +334,62 @@ h2 .n{display:block;font:500 13px var(--mono);letter-spacing:.14em;color:var(--a
 .tbl td:first-child{white-space:nowrap;font-weight:600}
 .tbl tbody tr:last-child td{border-bottom:0}
 @media (max-width:560px){.tbl table{min-width:0;font-size:14px}.tbl th,.tbl td{padding:10px 11px}.tbl th{white-space:normal}}
+
+
+/* ===== Avatar "Siri" switch: real photo <-> anime photo ===== */
+.hero-fig{--hr:28px}
+@media (max-width:820px){.hero-fig{--hr:20px}}
+@property --sa{syntax:"<angle>";inherits:true;initial-value:0deg}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hero-img img{transition:opacity .8s ease,filter .8s ease,transform .8s ease}
+.ph-anime{opacity:0;filter:blur(10px);transform:scale(1.06)}
+.hero-fig.is-anime .ph-anime{opacity:1;filter:none;transform:none}
+.hero-fig.is-anime .ph-real{opacity:0;filter:blur(6px)}
+.siri-glow{position:absolute;inset:0;border-radius:var(--hr);padding:3px;pointer-events:none;opacity:0;transition:opacity .5s ease;background:conic-gradient(from var(--sa),#ff5c8a,#ffb347,#fff27a,#5df2b0,#5ab4ff,#b07bff,#ff5c8a);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.hero-fig.is-busy{animation:siriSpin 2.6s linear infinite}.hero-fig.is-busy .siri-glow{opacity:1}
+.hero-fig[data-anime]{isolation:isolate}
+.hero-fig[data-anime]::after{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:calc(var(--hr) + 3px);background:conic-gradient(from var(--sa),#ff5c8a,#ffb347,#fff27a,#5df2b0,#5ab4ff,#b07bff,#ff5c8a);filter:blur(18px);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.hero-fig.is-busy::after{opacity:.65}
+@keyframes siriSpin{to{--sa:360deg}}
+.siri-bar{position:absolute;left:10px;right:10px;bottom:10px;height:46px;display:flex;align-items:center;gap:8px;padding:0 6px 0 16px;border-radius:999px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 8px 24px rgba(0,0,0,.2),inset 0 0 0 1px rgba(255,255,255,.6);color:#111;font:500 16px var(--sans);opacity:0;transform:translateY(10px) scale(.97);transition:opacity .3s ease,transform .3s ease;pointer-events:none}
+.hero-fig.is-typing .siri-bar{opacity:1;transform:none}
+.siri-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden}
+.siri-txt::after{content:"";display:inline-block;width:2px;height:1.1em;margin-left:2px;vertical-align:-.15em;background:#0a84ff;animation:siriCaret 1s steps(1) infinite}
+@keyframes siriCaret{50%{opacity:0}}
+.siri-send{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#0a84ff;color:#fff;transition:transform .15s ease}
+.hero-fig.is-sent .siri-send{transform:scale(.82)}
+.siri-btn{all:unset;box-sizing:border-box;position:absolute;right:10px;bottom:10px;display:flex;align-items:center;height:42px;padding:6px;border-radius:999px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 6px 18px rgba(0,0,0,.2),inset 0 0 0 1px rgba(255,255,255,.55);color:#111;font:600 14px var(--sans);cursor:pointer;transition:opacity .3s ease,transform .3s ease}
+.siri-btn:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #0a84ff}
+.siri-lbl{display:block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .35s ease,opacity .25s ease,margin .35s ease}
+.siri-btn:hover .siri-lbl,.siri-btn:focus-visible .siri-lbl,.hero-fig.is-anime .siri-lbl{max-width:150px;opacity:1;margin:0 10px 0 8px}
+.hero-fig.is-busy .siri-btn{opacity:0;transform:scale(.9);pointer-events:none}
+.siri-orb{position:relative;flex:none;width:30px;height:30px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 60%,#1d1236,#06060c 72%);box-shadow:0 0 0 1px rgba(255,255,255,.22),0 0 12px rgba(130,110,255,.5)}
+.siri-orb i{position:absolute;inset:-35%;border-radius:50%;mix-blend-mode:screen;filter:blur(5px)}
+.siri-orb i:nth-child(1){background:conic-gradient(from 0deg,#ff2d78,#7b5cff,#19d3ff,#ff2d78);opacity:.95;animation:orbSpin 5s linear infinite}
+.siri-orb i:nth-child(2){inset:-5%;background:conic-gradient(from 180deg,#ffd166,#ff4d9d,#4d8bff,#ffd166);opacity:.8;-webkit-mask:radial-gradient(circle,transparent 0 22%,#000 50%,transparent 78%);mask:radial-gradient(circle,transparent 0 22%,#000 50%,transparent 78%);animation:orbSpin 3.4s linear infinite reverse}
+.siri-orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 36% 28%,rgba(255,255,255,.6),transparent 40%)}
+@keyframes orbSpin{to{transform:rotate(360deg)}}
+@media (max-width:820px){.siri-btn{height:36px;right:8px;bottom:8px;font-size:12px}.siri-orb{width:24px;height:24px}.siri-bar{left:8px;right:8px;bottom:8px;height:38px;font-size:13px;padding-left:12px}.siri-send{width:28px;height:28px}.siri-send svg{width:13px;height:13px}}
+@media (prefers-reduced-motion:reduce){.siri-orb i,.hero-fig.is-busy{animation:none!important}}
+
+/* Mobile polish: Experience indent, "More things I shipped" side space, Spotify gap, larger avatar */
+@media (max-width:820px){
+ /* the <ol> kept the browser's 40px default left padding, which pushed Experience far from the left edge */
+ .tl{padding:0}
+ .tl>li{padding:24px 0;gap:6px}
+ .tl h3{font-size:19px;line-height:1.25}
+ .co{font-size:14px;margin-bottom:10px}
+ .tl ul li{font-size:15px;line-height:1.55;padding-left:18px;margin-bottom:5px}
+ .d{font-size:12px}
+ /* More things I shipped: less side padding so titles/notes wrap less */
+ .bl:has(.more){padding:20px 18px}
+ .more a{padding:12px 0;margin:0;gap:12px}
+ .more b{font-size:15px;line-height:1.3}
+ .more a>div span{font-size:13px;line-height:1.4}
+ /* Spotify: 352px is the player's own full-height layout, so no empty white strip below it */
+ .hero-sp iframe{height:352px}
+ /* Bigger avatar: full-width photo under the name so the Siri button no longer covers a quarter of it */
+ .hero-fig{grid-column:1/-1;grid-row:2;max-width:none;width:100%;justify-self:stretch;aspect-ratio:5/4;margin:0 0 20px}
+ .hero .nm{grid-column:1/-1}
+ .hero-img img{object-position:50% 22%}
+}

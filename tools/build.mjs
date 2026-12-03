@@ -219,6 +219,9 @@ ${[...withThumb.filter((p) => featuredSlugs.has(p.slug)), ...withThumb.filter((p
   const introDef = hero.default_intro === 'summary' ? 'tldr' : 'full';
   const hz = { sm: 0.9, md: 1, lg: 1.1, xl: 1.25 }[hero.text_size] ?? 1;
   const sp1 = spotifyAt === 'hero' ? spotifyList[0] : null;
+  const heroFig = hero.image_anime
+    ? `<div class="hero-fig" data-anime><figure class="hero-img"><img class="ph-real" src="${img(hero.image, 'hero')}" width="640" height="800" alt="${esc(hero.image_alt || '')}" fetchpriority="high"><img class="ph-anime" src="${img(hero.image_anime, 'hero anime')}" width="640" height="800" alt="${esc((hero.image_alt || '') + ' (anime style)')}" aria-hidden="true" decoding="async"></figure><span class="siri-glow" aria-hidden="true"></span><div class="siri-bar" aria-hidden="true"><span class="siri-txt"></span><span class="siri-send"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div><button class="siri-btn" type="button" data-track="anime-avatar" aria-label="Anime-style me"><span class="siri-orb" aria-hidden="true"><i></i><i></i></span><span class="siri-lbl">Anime-style me</span></button><span class="sr-only" role="status" aria-live="polite"></span></div>`
+    : `<div class="hero-fig"><figure class="hero-img"><img src="${img(hero.image, 'hero')}" width="640" height="800" alt="${esc(hero.image_alt || '')}" fetchpriority="high"></figure></div>`;
   const heroSp = sp1 ? `<div class="hero-sp" id="music"><iframe src="${esc(sp1.embed)}" height="${Math.min(num(sp1.height, 352), 352)}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="${esc(sp1.title || 'Spotify player')}"></iframe>${site.spotify.intro ? `<p class="sp-i">${esc(site.spotify.intro)}</p>` : ''}</div>` : '';
   const body = `<div class="band hero" id="top"${hz !== 1 ? ` style="--hz:${hz}"` : ''}><div class="wrap">
   <div class="hero-split">
@@ -232,7 +235,7 @@ ${[...withThumb.filter((p) => featuredSlugs.has(p.slug)), ...withThumb.filter((p
       </div>
       <div class="fd" style="animation-delay:1s"><a class="btn" href="#work">See my work</a><a class="btn o" href="#contact">Contact me</a>${resumeLink('btn o', resumeLabel + ' ↓', 'resume-hero')}</div>
     </div>
-    <div class="hero-side"><div class="hero-fig"><figure class="hero-img"><img src="${img(hero.image, 'hero')}" width="640" height="800" alt="${esc(hero.image_alt || '')}" fetchpriority="high"></figure></div>${heroSp}</div>
+    <div class="hero-side">${heroFig}${heroSp}</div>
   </div>
   ${stats('light', hero.stats_balanced)}${stats('ember', hero.stats_marketing)}${stats('blue', hero.stats_product)}
 </div></div>

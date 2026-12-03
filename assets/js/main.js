@@ -170,6 +170,32 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   })();
 
+  /* ---------- Avatar "Siri" switch: type a prompt, then crossfade real photo <-> anime photo ---------- */
+  (function () {
+    var fig = $('.hero-fig[data-anime]'); if (!fig) return;
+    var btn = fig.querySelector('.siri-btn'), lbl = fig.querySelector('.siri-lbl'), txt = fig.querySelector('.siri-txt'), live = fig.querySelector('[role="status"]');
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, busy = false;
+    var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    async function go() {
+      if (busy) return; busy = true;
+      var toAnime = !fig.classList.contains('is-anime'), q = toAnime ? 'anime-style me' : 'live-action me';
+      fig.classList.add('is-busy');
+      if (!reduce) {
+        fig.classList.add('is-typing'); txt.textContent = ''; await wait(380);
+        for (var i = 1; i <= q.length; i++) { txt.textContent = q.slice(0, i); await wait(60 + Math.random() * 50); }
+        await wait(320); fig.classList.add('is-sent'); await wait(200); fig.classList.remove('is-typing'); await wait(120);
+      }
+      fig.classList.toggle('is-anime', toAnime); fig.classList.remove('is-sent');
+      var next = toAnime ? 'Live-action me' : 'Anime-style me';
+      lbl.textContent = next; btn.setAttribute('aria-label', next);
+      fig.querySelector('.ph-anime').setAttribute('aria-hidden', toAnime ? 'false' : 'true');
+      fig.querySelector('.ph-real').setAttribute('aria-hidden', toAnime ? 'true' : 'false');
+      if (live) live.textContent = toAnime ? 'Showing the anime-style photo.' : 'Showing the original photo.';
+      await wait(reduce ? 0 : 900); fig.classList.remove('is-busy'); busy = false;
+    }
+    btn.addEventListener('click', go);
+  })();
+
   /* ---------- Fade-in on scroll ---------- */
   if ('IntersectionObserver' in window) {
     root.classList.add('js');
