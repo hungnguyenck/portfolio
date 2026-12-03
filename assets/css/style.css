@@ -439,3 +439,23 @@ html{scroll-padding-top:76px}
 }
 html{scroll-padding-top:84px}
 .sh>h2{top:calc(env(safe-area-inset-top,0px) + 92px)}
+
+/* Spacing fixes: menu pill vs hero, consistent pill position, wrapping hero stat numbers, bigger menu tap targets */
+.hd{display:flow-root}
+.hero{padding-top:78px}
+:root[data-theme="light"] .hero{padding-top:66px}
+@media (max-width:820px){
+ .hero .stats dt{font-size:min(6.3vw,calc(32px*var(--hz,1)));white-space:nowrap}
+ .hd .brand{padding:11px 10px}
+ .hd nav a{padding:11px 8px}
+}
+
+/* Round 3: centered Siri pill, General-view name no longer overlaps avatar, wider "More things I shipped" titles */
+.siri-btn{left:50%;right:auto;translate:-50% 0}
+@media (max-width:820px){
+ .siri-btn{left:50%;right:auto}
+ :root[data-theme="light"] .hero .nm{font-size:clamp(20px,calc((100vw - 80px - var(--av) - 14px)/4.95),96px)}
+ .more a::after{display:none}
+ .bl:has(.more){padding:20px 14px}
+ .more a{gap:10px}
+}
