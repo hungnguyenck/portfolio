@@ -176,7 +176,7 @@
     var btn = fig.querySelector('.siri-btn'), lbl = fig.querySelector('.siri-lbl'), txt = fig.querySelector('.siri-txt'), live = fig.querySelector('[role="status"]');
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, busy = false;
     /* ---- sound (Web Audio, synthesized: no files). Only plays after the visitor presses the button ---- */
-    var snd = fig.getAttribute('data-sound') !== 'off', AC = null, out = null, noise = null;
+    var snd = fig.getAttribute('data-sound') !== 'off', AC = null, out = null, noise = null, wet = null;
     function ctx() {
       if (!snd) return null;
       if (!AC) {
@@ -184,17 +184,19 @@
         AC = new C(); out = AC.createGain(); out.gain.value = .85;
         var d = AC.createDelay(.3); d.delayTime.value = .11; var fb = AC.createGain(), dl = AC.createGain(); fb.gain.value = .28; dl.gain.value = .35;
         out.connect(AC.destination); out.connect(d); d.connect(fb); fb.connect(d); d.connect(dl); dl.connect(AC.destination);
+        wet = AC.createGain(); var d2 = AC.createDelay(.5); d2.delayTime.value = .19; var f2 = AC.createGain(), lp = AC.createBiquadFilter(); f2.gain.value = .38; lp.type = 'lowpass'; lp.frequency.value = 3200;
+        wet.connect(AC.destination); wet.connect(d2); d2.connect(lp); lp.connect(f2); f2.connect(d2); lp.connect(AC.destination);
         noise = AC.createBuffer(1, Math.floor(AC.sampleRate * .25), AC.sampleRate);
         var ch = noise.getChannelData(0); for (var i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
       }
       if (AC.state === 'suspended') { var p = AC.resume(); if (p && p.catch) p.catch(function () {}); }
       return AC;
     }
-    function tone(f0, f1, at, a, d, peak, type) {
+    function tone(f0, f1, at, a, d, peak, type, dest) {
       var o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + at;
       o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + a + d);
       g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d);
-      o.connect(g); g.connect(out); o.start(t); o.stop(t + a + d + .05);
+      o.connect(g); g.connect(dest || out); o.start(t); o.stop(t + a + d + .05);
     }
     function burst(freq, q, at, d, peak, sweepTo) {
       var s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(), t = AC.currentTime + at;
@@ -203,6 +205,9 @@
       g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + Math.min(.02, d / 3)); g.gain.exponentialRampToValueAtTime(.0001, t + d);
       s.connect(f); f.connect(g); g.connect(out); s.start(t); s.stop(t + d + .03);
     }
+    /* a soft note made of a few partials [ratio, gain, decay multiplier], sent to the long-tail bus */
+    function note(f, at, a, d, peak, parts) { parts.forEach(function (p) { tone(f * p[0], f * p[0], at, a, d * p[2], peak * p[1], 'sine', wet); }); }
+    var WARM = [[1, 1, 1], [2, .32, .8], [3, .1, .5]];
     var S = {
       /* Siri "listening" chime: two quick rising notes with a soft sparkle */
       on: function () { if (!ctx()) return; tone(523, 784, 0, .02, .16, .30); tone(784, 1175, .11, .02, .24, .30); tone(1568, 2349, .12, .01, .30, .07, 'triangle'); },
@@ -214,8 +219,12 @@
       },
       /* "message sent" ding */
       send: function () { if (!ctx()) return; tone(880, 1320, 0, .008, .20, .20); tone(1760, 2637, .03, .006, .16, .05, 'triangle'); },
-      /* airy swish while the photo crossfades */
-      swap: function () { if (!ctx()) return; burst(500, .8, 0, .55, .22, 3800); tone(300, 900, 0, .1, .4, .05); }
+      /* soft 4-note arpeggio notify (Samsung-like) when the new photo comes into focus */
+      done: function () {
+        if (!ctx()) return;
+        note(783.99, 0, .02, .9, .18, WARM); note(987.77, .11, .02, .9, .18, WARM); note(1174.66, .22, .02, 1, .18, WARM);
+        note(1567.98, .34, .025, 2, .2, WARM); note(3135.96, .36, .02, 1.6, .04, [[1, 1, 1]]);
+      }
     };
     var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
     async function go() {
@@ -227,13 +236,13 @@
         for (var i = 1; i <= q.length; i++) { txt.textContent = q.slice(0, i); S.key(q.charAt(i - 1) === ' '); await wait(60 + Math.random() * 50); }
         await wait(320); fig.classList.add('is-sent'); S.send(); await wait(200); fig.classList.remove('is-typing'); await wait(120);
       }
-      S.swap(); fig.classList.toggle('is-anime', toAnime); fig.classList.remove('is-sent');
+      fig.classList.toggle('is-anime', toAnime); fig.classList.remove('is-sent'); setTimeout(S.done, reduce ? 0 : 1350);
       var next = toAnime ? 'Live-action me' : 'Anime-style me';
       lbl.textContent = next; btn.setAttribute('aria-label', next);
       fig.querySelector('.ph-anime').setAttribute('aria-hidden', toAnime ? 'false' : 'true');
       fig.querySelector('.ph-real').setAttribute('aria-hidden', toAnime ? 'true' : 'false');
       if (live) live.textContent = toAnime ? 'Showing the anime-style photo.' : 'Showing the original photo.';
-      await wait(reduce ? 0 : 900); fig.classList.remove('is-busy'); busy = false;
+      await wait(reduce ? 0 : 2150); fig.classList.remove('is-busy'); busy = false;
     }
     btn.addEventListener('click', go);
   })();
