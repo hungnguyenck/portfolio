@@ -117,7 +117,7 @@ Các ô **Challenge**, **What I did** và **Nội dung thêm** của Project (v�
 
 ---
 
-**Nút "Anime-style me" trên ảnh Hero:** CMS → *Hero* → ô **Ảnh anime hóa (nút Siri)**, upload ảnh cùng tỉ lệ/khung với ảnh chính (vuông hoặc 4:5 đều được). Bấm nút trên ảnh sẽ gõ chữ "anime-style me" rồi đổi sang ảnh anime, nút đổi thành "Live-action me" để quay lại. Để trống ô này thì nút tự ẩn. Lượt bấm xem ở GoatCounter, dòng `click-anime-avatar`. Muốn tắt tiếng Siri và tiếng gõ phím khi bấm nút: bỏ chọn ô **Âm thanh khi bấm nút Siri** ngay bên dưới.
+**Thanh kéo "slide to see me smile" trên ảnh Hero:** CMS → *Hero* → ô **Ảnh thứ 2 (ảnh cười…)**, upload ảnh cùng tỉ lệ/khung với ảnh chính (4:5, ví dụ 640×800). Khách kéo thanh trượt kiểu "slide to unlock" iPhone để đổi sang ảnh thứ 2 (hiệu ứng nhòe ~1.9 giây + tiếng notify); ở ảnh thứ 2 có nút Siri "alright let me cool!", bấm vào sẽ gõ chữ rồi quay lại ảnh chính. Để trống ô này thì thanh kéo tự ẩn. Lượt dùng xem ở GoatCounter: `click-slide-smile` (kéo) và `click-avatar-back` (bấm quay lại). Muốn tắt âm thanh: bỏ chọn ô **Âm thanh khi kéo / bấm nút trên ảnh** ngay bên dưới.
 
 **Chỉnh cỡ chữ phần Hero:** CMS → *Hero* → ô **Cỡ chữ phần Hero**, chọn Nhỏ (90%), Mặc định (100%), Lớn (110%) hoặc Rất lớn (125%). Áp cho đoạn giới thiệu, dòng vai trò, nút, số liệu và Spotify. Chữ "Hung Nguyen CK" giữ nguyên cỡ.
 

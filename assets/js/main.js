@@ -170,7 +170,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   })();
 
-  /* ---------- Avatar "Siri" switch: type a prompt, then crossfade real photo <-> anime photo ---------- */
+  /* ---------- Avatar switch: slide to see the smiling photo; Siri pill + typing to go back ---------- */
   (function () {
     var fig = $('.hero-fig[data-anime]'); if (!fig) return;
     var btn = fig.querySelector('.siri-btn'), lbl = fig.querySelector('.siri-lbl'), txt = fig.querySelector('.siri-txt'), live = fig.querySelector('[role="status"]');
@@ -219,6 +219,8 @@
       },
       /* "message sent" ding */
       send: function () { if (!ctx()) return; tone(880, 1320, 0, .008, .20, .20); tone(1760, 2637, .03, .006, .16, .05, 'triangle'); },
+      /* short soft click when the slider reaches the end */
+      unlock: function () { if (!ctx()) return; burst(3200, 1.4, 0, .03, .34); tone(240, 110, 0, .003, .07, .22); tone(1320, 1760, .025, .004, .12, .10, 'triangle'); },
       /* soft 4-note arpeggio notify (Samsung-like) when the new photo comes into focus */
       done: function () {
         if (!ctx()) return;
@@ -227,24 +229,46 @@
       }
     };
     var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-    async function go() {
+    var sl = fig.querySelector('.slide'), th = fig.querySelector('.slide-th'), toRealQ = 'alright let me cool!';
+    function aria(toAlt) {
+      fig.querySelector('.ph-anime').setAttribute('aria-hidden', toAlt ? 'false' : 'true');
+      fig.querySelector('.ph-real').setAttribute('aria-hidden', toAlt ? 'true' : 'false');
+      if (live) live.textContent = toAlt ? 'Showing the smiling photo.' : 'Showing the original photo.';
+    }
+    function travel() { return Math.max(1, sl.clientWidth - th.offsetWidth - 2 * th.offsetLeft); }
+    function setX(x) { var t = travel(); x = Math.max(0, Math.min(t, x)); sl.style.setProperty('--x', x); sl.style.setProperty('--p', (x / t).toFixed(3)); return x / t; }
+    /* forward: slide to see me smile (like the old iPhone "slide to unlock") */
+    async function toSmile() {
+      if (busy) return; busy = true; S.unlock(); setX(1e6); track('click-slide-smile', 'slide-smile');
+      await wait(reduce ? 0 : 140);
+      fig.classList.add('is-busy'); fig.classList.add('is-anime'); aria(true); setTimeout(S.done, reduce ? 0 : 1350);
+      await wait(reduce ? 0 : 2150); fig.classList.remove('is-busy'); setX(0); busy = false;
+    }
+    var startX = 0, startPos = 0, dragging = false, moved = false;
+    th.addEventListener('pointerdown', function (e) { if (busy) return; ctx(); dragging = true; moved = false; startX = e.clientX; startPos = parseFloat(sl.style.getPropertyValue('--x') || '0'); sl.classList.add('drag'); try { th.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); });
+    th.addEventListener('pointermove', function (e) { if (!dragging) return; var dx = e.clientX - startX; if (Math.abs(dx) > 3) moved = true; setX(startPos + dx); });
+    function end(e) {
+      if (!dragging) return; dragging = false; sl.classList.remove('drag');
+      if (parseFloat(sl.style.getPropertyValue('--p') || '0') >= .82) toSmile();
+      else { setX(0); if (!moved && e && e.type === 'pointerup') { th.classList.remove('nudge'); void th.offsetWidth; th.classList.add('nudge'); } }
+    }
+    th.addEventListener('pointerup', end); th.addEventListener('pointercancel', end);
+    th.addEventListener('animationend', function () { th.classList.remove('nudge'); });
+    th.addEventListener('keydown', function (e) { if (busy) return; if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); ctx(); toSmile(); } });
+    th.addEventListener('click', function (e) { e.preventDefault(); });
+    /* reverse: Siri pill, typing "alright let me cool!", then back to the original photo */
+    async function back() {
       if (busy) return; busy = true;
-      var toAnime = !fig.classList.contains('is-anime'), q = toAnime ? 'anime-style me' : 'live-action me';
       fig.classList.add('is-busy'); S.on();
       if (!reduce) {
         fig.classList.add('is-typing'); txt.textContent = ''; await wait(380);
-        for (var i = 1; i <= q.length; i++) { txt.textContent = q.slice(0, i); S.key(q.charAt(i - 1) === ' '); await wait(60 + Math.random() * 50); }
+        for (var i = 1; i <= toRealQ.length; i++) { txt.textContent = toRealQ.slice(0, i); txt.scrollLeft = txt.scrollWidth; S.key(toRealQ.charAt(i - 1) === ' '); await wait(60 + Math.random() * 50); }
         await wait(320); fig.classList.add('is-sent'); S.send(); await wait(200); fig.classList.remove('is-typing'); await wait(120);
       }
-      fig.classList.toggle('is-anime', toAnime); fig.classList.remove('is-sent'); setTimeout(S.done, reduce ? 0 : 1350);
-      var next = toAnime ? 'Live-action me' : 'Anime-style me';
-      lbl.textContent = next; btn.setAttribute('aria-label', next);
-      fig.querySelector('.ph-anime').setAttribute('aria-hidden', toAnime ? 'false' : 'true');
-      fig.querySelector('.ph-real').setAttribute('aria-hidden', toAnime ? 'true' : 'false');
-      if (live) live.textContent = toAnime ? 'Showing the anime-style photo.' : 'Showing the original photo.';
+      fig.classList.remove('is-anime'); fig.classList.remove('is-sent'); aria(false); setTimeout(S.done, reduce ? 0 : 1350);
       await wait(reduce ? 0 : 2150); fig.classList.remove('is-busy'); busy = false;
     }
-    btn.addEventListener('click', go);
+    btn.addEventListener('click', back);
   })();
 
   /* ---------- Fade-in on scroll ---------- */

@@ -29,8 +29,8 @@ collections:
           - { label: "Dòng vai trò (dưới tên)", name: role, widget: string }
           - { label: "Ảnh chân dung", name: image, widget: image, hint: "Tỉ lệ 4:5 (ví dụ 640×800), dưới 200KB." }
           - { label: "Mô tả ảnh (alt)", name: image_alt, widget: string, required: false }
-          - { label: "Ảnh anime hóa (nút Siri)", name: image_anime, widget: image, required: false, hint: "Cùng tỉ lệ 4:5 với ảnh chân dung (ví dụ 640×800). Có ảnh = trên ảnh chân dung hiện nút Siri \"Anime-style me\" để khách bấm đổi qua lại. Để trống = không hiện nút." }
-          - { label: "Âm thanh khi bấm nút Siri", name: anime_sound, widget: boolean, default: true, required: false, hint: "Bật: có tiếng Siri và tiếng gõ phím khi bấm nút trên ảnh. Tắt nếu không muốn có âm thanh." }
+          - { label: "Ảnh thứ 2 (ảnh cười, thanh kéo \"slide to see me smile\")", name: image_anime, widget: image, required: false, hint: "Cùng tỉ lệ 4:5 với ảnh chân dung (ví dụ 640×800). Có ảnh = trên ảnh chân dung hiện thanh kéo \"slide to see me smile\"; kéo xong đổi sang ảnh này, và nút Siri \"alright let me cool!\" để quay lại. Để trống = không hiện thanh kéo." }
+          - { label: "Âm thanh khi kéo / bấm nút trên ảnh", name: anime_sound, widget: boolean, default: true, required: false, hint: "Bật: có tiếng click, tiếng Siri, tiếng gõ phím và tiếng notify khi đổi ảnh. Tắt nếu không muốn có âm thanh." }
           - label: "Phần giới thiệu mặc định khi mở trang"
             name: default_intro
             widget: select

@@ -461,3 +461,35 @@ html{scroll-padding-top:84px}
  .bl:has(.more){padding:20px 14px}
  .more a{gap:10px}
 }
+
+
+/* ===== Avatar: "slide to see me smile" (iPhone-style slider) + ~1.9s blur-through transition ===== */
+.hero-fig{container-type:inline-size}
+.hero-fig .siri-bar{left:clamp(6px,3cqw,10px);right:clamp(6px,3cqw,10px);bottom:clamp(6px,3cqw,10px);height:clamp(28px,12.5cqw,46px);min-height:0;gap:1.5cqw;padding:0 1.8cqw 0 clamp(10px,4.4cqw,16px);font-size:clamp(10px,4.3cqw,16px)}
+.hero-fig .siri-send{width:clamp(22px,9.5cqw,34px);height:clamp(22px,9.5cqw,34px);min-width:0;min-height:0}
+.hero-fig .siri-txt{display:block;overflow:hidden;white-space:nowrap}
+.hero-fig .siri-btn{left:50%;right:auto;translate:-50% 0;bottom:clamp(6px,3cqw,10px);height:clamp(28px,12cqw,42px);min-height:0;padding:clamp(3px,1.6cqw,6px);font-size:clamp(9.5px,3.9cqw,14px);max-width:calc(100% - 12px)}
+.hero-fig .siri-orb{width:clamp(20px,8.6cqw,30px);height:clamp(20px,8.6cqw,30px);min-width:0;min-height:0}
+.hero-fig .siri-btn .siri-lbl{max-width:none;opacity:1;margin:0 clamp(5px,2.4cqw,10px) 0 clamp(4px,2cqw,8px)}
+.hero-fig:not(.is-anime) .siri-btn{opacity:0;pointer-events:none;visibility:hidden}
+.hero-fig.is-busy .siri-btn{visibility:hidden}
+.slide{position:absolute;left:clamp(6px,3cqw,10px);right:clamp(6px,3cqw,10px);bottom:clamp(6px,3cqw,10px);height:clamp(30px,12.5cqw,48px);--pad:clamp(2px,1cqw,4px);border-radius:999px;background:rgba(18,18,26,.5);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 8px 24px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.28);overflow:hidden;user-select:none;-webkit-user-select:none;transition:opacity .3s ease}
+.hero-fig.is-anime .slide{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+.hero-fig.is-busy .slide{opacity:0;pointer-events:none}
+.slide-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:calc(clamp(30px,12.5cqw,48px) + 2%);padding-right:3%;white-space:nowrap;font:500 clamp(9.5px,3.9cqw,15px) var(--sans);letter-spacing:.01em;background:linear-gradient(105deg,rgba(255,255,255,.38) 38%,#fff 50%,rgba(255,255,255,.38) 62%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:slideShim 2.4s linear infinite;opacity:calc(1 - var(--p,0)*1.6);pointer-events:none}
+@keyframes slideShim{from{background-position:130% 0}to{background-position:-130% 0}}
+.slide-th{all:unset;box-sizing:border-box;position:absolute;left:var(--pad);top:var(--pad);bottom:var(--pad);aspect-ratio:1.28/1;border-radius:999px;cursor:grab;touch-action:none;background:linear-gradient(#fff,#e4e6ee);box-shadow:0 2px 8px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.7);display:grid;place-items:center;color:#14141a;transform:translateX(calc(var(--x,0) * 1px));transition:transform .32s cubic-bezier(.2,.9,.3,1)}
+.slide.drag .slide-th{transition:none;cursor:grabbing}
+.slide-th:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #0a84ff}
+.slide-th svg{width:46%;height:46%}
+@keyframes slideNudge{0%,100%{translate:0}35%{translate:14px}65%{translate:6px}}
+.slide-th.nudge{animation:slideNudge .7s ease}
+@media (prefers-reduced-motion:reduce){.slide-txt{animation:none}}
+/* very small avatar (phones): shorter slider text, smaller pill text so everything stays inside the photo */
+.slide-txt .s{display:none}
+@container (max-width:150px){
+ .slide-txt .l{display:none}.slide-txt .s{display:inline}
+ .hero-fig .siri-btn{font-size:max(7px,6cqw);padding:max(2px,1.4cqw)}
+ .hero-fig .siri-orb{width:max(18px,13cqw);height:max(18px,13cqw)}
+ .hero-fig .siri-btn .siri-lbl{margin:0 max(4px,2cqw) 0 max(3px,1.6cqw)}
+}
