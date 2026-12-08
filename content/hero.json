@@ -2,9 +2,11 @@
   "role": "Product Manager / Product Marketing / Marketing Lead / Business Development",
   "image": "/assets/uploads/hero.jpg",
   "image_alt": "Portrait of Hung Nguyen at an esports event",
+  "image_anime": "/assets/uploads/hero-smile.jpg",
+  "anime_sound": true,
   "default_intro": "summary",
   "text_size": "sm",
-  "full_story": "My Vietnamese name is Hung, but you can call me CK. I’m naturally curious, creative, and always looking for a different way to see everything, but also a data-driven individual and a fact-based evidence advocate. \n\nOver the past 6+ years, my career has taken me across marketing, business development, product and project management in gaming, esports and digital content products. I started with hands-on marketing and product/user growth across both domestic and international markets with Garena’s Free Fire team, one of the leading companies in the global gaming and esports industry. \n\nI later expanded into strategic business development, and moving into product and project management at VTV Live, where I worked in a startup-like & complex environment as an affiliate company within the VTV ecosystem (VTV is now a public non-business unit and national television broadcaster, under the Central Committee of the Communist Party of Viet Nam) with the ambition of bringing esports further into Vietnam’s mainstream media ecosystem.\n\n**Open to:** Product, Product Marketing, Marketing and Business Development roles across industries",
+  "full_story": "My Vietnamese name is Hung, but you can call me CK. I’m naturally curious, creative, and always love to question everything, but also a data-driven individual and a fact-based evidence advocate. \n\nOver the past 6+ years, my career has taken me across marketing, product, business development, project management in mobile games, esports and digital content products. \n\nI started with hands-on marketing and product/user growth across both domestic and international markets with Garena’s Free Fire team, one of the leading products & companies in the global gaming industry. \n\nI later expanded into strategic business development and moving into product management at VTV Live, where I worked in a startup-like environment as an affiliate company within the VTV ecosystem (VTV is a public non-business unit and national television broadcaster) with the ambition of bringing esports further into Vietnam’s mainstream media ecosystem.\n\n**Open to:** Product, Marketing, Business Development and relevant roles. Happy to expand to new domains",
   "summary": [
     "A cross-functional business & product specialist with 6+ years of experience in marketing, product and business development, from complex startup environments to fast-moving big organizations, from domestic to international markets.",
     "I’m naturally curious, creative, a data-driven individual and also a fact-based evidence advocate. \nExperienced in product growth, integrated marketing, market research, identifying ICPs, user research, evaluating & negotiating offers...",
@@ -63,7 +65,5 @@
       "value": ">1B",
       "label": "views, either in a single campaign level or first-ever esports hashtag challenge on TikTok Vietnam"
     }
-  ],
-  "anime_sound": true,
-  "image_anime": "/assets/uploads/hero-smile.jpg"
+  ]
 }
