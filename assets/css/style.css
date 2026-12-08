@@ -493,3 +493,10 @@ html{scroll-padding-top:84px}
  .hero-fig .siri-orb{width:max(18px,13cqw);height:max(18px,13cqw)}
  .hero-fig .siri-btn .siri-lbl{margin:0 max(4px,2cqw) 0 max(3px,1.6cqw)}
 }
+
+
+/* ===== Fonts: Geist headings + labels (Geist Mono only in the Product view), DM Sans body; the hero name keeps Bricolage ===== */
+:root{--disp:"Geist","Arial Black",system-ui,sans-serif;--name:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;--lab:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:var(--lab)}
+:root[data-theme="blue"]{--mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace}
+h2,.stats dt,.mt b,.bc .top h3,.bl h3,.dlg h3,.page h1,.brand{font-weight:700!important;letter-spacing:-.04em!important}
+.nm{font-family:var(--name)}
